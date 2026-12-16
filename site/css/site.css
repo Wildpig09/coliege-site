@@ -78,20 +78,27 @@ section{padding:72px 0}
 .raisons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
 .raisons div{background:var(--creme);border-radius:var(--r);padding:20px;border-top:5px solid var(--co-vert)}
 .raisons h3{font-size:1.3rem;margin-bottom:8px}
-.pq-photo{border-radius:var(--r);min-height:300px;background:url('../img/groupe-stage-900.jpg') center/cover;position:relative}
+.pq-photo{border-radius:var(--r);min-height:300px;background:url('../img/equipe-banderole.jpg') center/cover;position:relative}
 .pq-photo .tag{position:absolute;left:12px;bottom:12px;background:var(--encre);color:#fff;font-size:.8rem;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:4px;text-transform:uppercase}
 
 /* La CO */
 .co{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 .rass{display:grid;gap:12px}
 .rass div{background:#fff;border-radius:var(--r);padding:14px 18px;border-left:5px solid var(--co-vert)}
+.photo-co{width:100%;height:280px;object-fit:cover;object-position:center 30%;border-radius:var(--r);display:block}
+.haut-niveau{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center;margin-top:40px;background:var(--ardoise-fonce);color:#e9eae6;border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.haut-niveau h3{color:#fff;font-size:1.8rem;margin:6px 0 10px}.haut-niveau h3 span{color:var(--co-vert)}
+.haut-niveau .athletes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.haut-niveau figure{margin:0}
+.haut-niveau img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:8px;display:block}
+.haut-niveau figcaption{font-size:.85rem;margin-top:6px;text-align:center}
 .rass b{font:700 1.2rem var(--t);color:var(--encre);display:block}
 
 /* Portes d'entrée */
 .portes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 .porte{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:6px solid var(--co-vert);display:flex;flex-direction:column}
 .porte .pic{height:150px;background:var(--ardoise-fonce);position:relative;overflow:hidden}
-.porte .pic.photo{background:url('../img/coureuse-balise.jpg') center 35%/cover}
+.porte .pic.photo{background:url('../img/coureuse-foret.jpg') center 30%/cover}
 .porte .txt{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
 .porte h3{margin:4px 0 8px}
 .porte a{margin-top:auto;font-weight:600}
@@ -137,10 +144,10 @@ details p{margin:10px 0 0}
 .tableau-circuits td:first-child{white-space:nowrap;font:800 1.2rem var(--t);text-transform:uppercase;color:var(--encre)}
 .tableau-circuits .rond{width:30px;height:30px;font-size:.85rem;margin-right:8px;vertical-align:middle}
 .astuce{background:var(--creme);border-left:5px solid var(--co-vert);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:10px 0}
-.photo-page{border-radius:var(--r);width:100%;height:280px;object-fit:cover;object-position:center 70%;display:block;margin:6px 0 14px}
+.photo-page{border-radius:var(--r);width:100%;height:280px;object-fit:cover;object-position:center 25%;display:block;margin:6px 0 14px}
 
 @media(max-width:960px){
-  .pq-haut,.co,.membre{grid-template-columns:1fr}
+  .pq-haut,.co,.membre,.haut-niveau{grid-template-columns:1fr}
   .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){

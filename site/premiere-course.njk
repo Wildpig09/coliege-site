@@ -14,10 +14,11 @@ description: "Choisir une course, choisir son circuit (vert, bleu, rouge, noir),
   <ol class="pas">
     <li>
       <h2>Choisissez une course</h2>
-      <p>Toutes les courses, en Belgique, sont annoncées sur <a href="{{ club.liens.opunch }}">O'Punch</a>, le calendrier en ligne de la course d'orientation. Pour une première fois, deux bonnes options :</p>
+      <p>Toutes les courses, en Belgique, sont annoncées sur <a href="{{ club.liens.opunch }}">O'Punch</a>, le calendrier en ligne de la course d'orientation. On y trouve trois sortes de courses :</p>
       <ul>
         <li><b>Les Vendredis de l'orientation</b>, le vendredi soir au printemps et en été, dans la province de Liège : {{ club.vendredis.distance }}, une initiation avec un moniteur, {{ club.vendredis.prix }} carte comprise. <a href="{{ club.liens.vendredis }}">Toutes les infos →</a></li>
-        <li><b>Une course en forêt</b>, le week-end : la vraie course d'orientation, en pleine nature.</li>
+        <li><b>Les courses régionales</b>, le dimanche en forêt. Il peut y en avoir plusieurs le même jour, un peu partout en Belgique. Chacune propose 9 circuits, repérés par le code couleur ci-dessous : <b>c'est l'idéal pour une première course en forêt.</b></li>
+        <li><b>Les courses nationales</b>, une seule à la fois dans tout le pays. Chacun s'y inscrit dans sa catégorie d'âge, et le parcours a automatiquement la bonne difficulté. Pour découvrir sans catégorie, des parcours ouverts sont proposés avec inscription sur place : court et facile (bleu), moyen (rouge), long et difficile (noir).</li>
       </ul>
     </li>
 
@@ -31,7 +32,7 @@ description: "Choisir une course, choisir son circuit (vert, bleu, rouge, noir),
         {% endfor %}
         </tbody>
       </table>
-      <p style="font-size:.92rem">Les catégories s'écrivent H (hommes) ou D (dames), suivi de l'âge maximum : H10, c'est un garçon de 10 ans ou moins. À vous de choisir selon votre âge et votre envie.</p>
+      <p style="font-size:.92rem">Les catégories s'écrivent H (hommes) ou D (dames), suivi de l'âge maximum : H10, c'est un garçon de 10 ans ou moins. Aux courses régionales, à vous de choisir votre couleur selon votre âge et votre envie.</p>
     </li>
 
     <li>
@@ -51,7 +52,7 @@ description: "Choisir une course, choisir son circuit (vert, bleu, rouge, noir),
 
     <li>
       <h2>Sur place</h2>
-      <img class="photo-page" src="/img/coureuse-balise.jpg" alt="Une coureuse arrive à une balise orange et blanche en forêt" width="1000" height="666" loading="lazy">
+      <img class="photo-page" src="/img/coureur-foret.jpg" alt="Un coureur du club en forêt, la carte à la main" width="533" height="800" loading="lazy">
       <ul>
         <li>Suivez le fléchage jusqu'à l'accueil de la course.</li>
         <li>Au départ, vous recevez votre carte avec votre parcours.</li>

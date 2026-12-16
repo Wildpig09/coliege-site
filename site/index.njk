@@ -29,7 +29,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
         <div><b>1</b><small>stage de club chaque année</small></div>
       </div>
     </div>
-    <div class="pq-photo" role="img" aria-label="Les membres du club réunis en forêt pendant le stage"><span class="tag">Stage du club</span></div>
+    <div class="pq-photo" role="img" aria-label="Des membres du club derrière la banderole CO Liège"><span class="tag">L'équipe du club</span></div>
   </div>
   <div class="raisons">
     <div><h3>Une ambiance chaleureuse</h3>On se retrouve aux courses et aux relais, et on prolonge le plaisir à l'après-course.</div>
@@ -38,6 +38,18 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
     <div><h3>Les Vendredis de l'orientation</h3>Les sprints d'été du vendredi soir, avec Hermathenae et l'OLVE, et le challenge Jean-Damien.</div>
     <div><h3>Une école pour les jeunes</h3>Chaque vendredi, l'école de CO accueille les {{ club.ecole.ages }} ans au {{ club.ecole.lieu }}.</div>
     <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
+  </div>
+  <div class="haut-niveau"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg>
+    <div style="position:relative">
+      <span class="eti" style="color:var(--co-vert)">Du loisir au haut niveau</span>
+      <h3>Tous les niveaux, <span>jusqu'à l'équipe nationale</span></h3>
+      <p>Au CO Liège, la convivialité passe avant tout, pour tous les âges et tous les niveaux. Le club soutient aussi ses athlètes de haut niveau, dont plusieurs portent le maillot de l'équipe belge. <span class="todo">[prénoms après accord des athlètes]</span></p>
+    </div>
+    <div class="athletes">
+      <figure><img src="/img/athlete-1.jpg" alt="Un athlète du club en course" width="667" height="683" loading="lazy"></figure>
+      <figure><img src="/img/athlete-2.jpg" alt="Un athlète du club en maillot de l'équipe belge" width="455" height="634" loading="lazy"></figure>
+      <figure><img src="/img/athlete-3.jpg" alt="Un jeune athlète du club en maillot de l'équipe belge" width="623" height="621" loading="lazy"></figure>
+    </div>
   </div>
 </div></section>
 
@@ -49,6 +61,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
     <p>Le plus souvent en forêt, parfois en ville sur un format court. Le secret : bien lire la carte et choisir vite le meilleur itinéraire.</p>
   </div>
   <div class="rass">
+    <img class="photo-co" src="/img/aines-carte.jpg" alt="Deux membres du club lisent la carte ensemble en forêt" width="1000" height="1333" loading="lazy">
     <div><b>Pas besoin d'être sportif</b>Beaucoup de débutants marchent. On avance à son rythme.</div>
     <div><b>Pas de matériel à acheter</b>De bonnes chaussures et une tenue de sport suffisent. La carte est fournie.</div>
     <div><b>Vous ne connaissez personne ?</b>Le club accueille les nouveaux et répond à vos questions.</div>
@@ -60,7 +73,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <h2 style="margin-top:6px">Choisissez votre première fois</h2>
   <div class="portes">
     <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#56575b" stroke-width="3" aria-hidden="true"><use href="#crb"/></svg></div><div class="txt"><span class="eti">En ville · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, en ville ou en forêt, dans la province de Liège. {{ club.vendredis.distance | capitalize }} : moins de 30 minutes en courant, jusqu'à une heure en marchant. Initiation avec un moniteur, {{ club.vendredis.prix }} carte comprise.</p><a href="{{ club.liens.vendredis }}">Toutes les infos →</a></div></div>
-    <div class="porte"><div class="pic photo" role="img" aria-label="Une coureuse arrive à une balise orange et blanche en forêt"></div><div class="txt"><span class="eti">Nature · forêt</span><h3>En vraie forêt</h3><p>Venez nous rencontrer sur une des courses du calendrier, le week-end. Toutes les dates sont sur O'Punch.</p><a href="/premiere-course/">Votre première course →</a></div></div>
+    <div class="porte"><div class="pic photo" role="img" aria-label="Une coureuse du club en forêt, la carte à la main"></div><div class="txt"><span class="eti">Nature · forêt</span><h3>En vraie forêt</h3><p>Venez nous rencontrer sur une des courses du calendrier, le week-end. Toutes les dates sont sur O'Punch.</p><a href="/premiere-course/">Votre première course →</a></div></div>
     <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#6d7a2a" stroke-width="3" aria-hidden="true"><use href="#crb" transform="translate(-60 30)"/></svg></div><div class="txt"><span class="eti">Jeunes · {{ club.ecole.ages }} ans</span><h3>L'école de CO</h3><p>Tu as entre 8 et 16 ans ? Rendez-vous {{ club.ecole.quand }} au {{ club.ecole.lieu }}.</p><a href="#contact">Nous contacter →</a></div></div>
     <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#56575b" stroke-width="3" aria-hidden="true"><use href="#crb" transform="translate(30 -40)"/></svg></div><div class="txt"><span class="eti">Accompagné</span><h3>Poser une question</h3><p>Rejoignez le groupe WhatsApp des débutants, ou écrivez-nous.</p>{% if club.liens.whatsapp %}<a href="{{ club.liens.whatsapp }}">Rejoindre le groupe →</a>{% else %}<a href="#contact">Nous écrire →</a> <span class="todo">lien WhatsApp à fournir</span>{% endif %}</div></div>
   </div>
