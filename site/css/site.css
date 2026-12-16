@@ -103,6 +103,15 @@ section{padding:72px 0}
 .porte h3{margin:4px 0 8px}
 .porte a{margin-top:auto;font-weight:600}
 
+/* Extraits de cartes (affichés tels quels, jamais retouchés) */
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.cartes figure{margin:0}
+.cartes img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #e1e3d3}
+.cartes figcaption{font-size:.88rem;margin-top:8px}
+.legende{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.95rem}
+.legende i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:960px){.cartes{grid-template-columns:1fr}}
+
 /* Les circuits */
 .circ{background:var(--ardoise-fonce);color:#e9eae6;position:relative;overflow:hidden}
 .circ h2{color:#fff}.circ h2 span{color:var(--co-vert)}
