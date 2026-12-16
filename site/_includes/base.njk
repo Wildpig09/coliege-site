@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={{ build.version }}">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="crb">
@@ -45,6 +45,6 @@
   <div><h4>Ailleurs</h4><a href="{{ club.liens.opunch }}">O'Punch (calendrier et inscriptions)</a><br><a href="{{ club.liens.facebook }}">Facebook</a> · <a href="{{ club.liens.instagram }}">Instagram</a><br><a href="{{ club.liens.frso }}">FRSO</a></div>
   <div><h4>Contact</h4><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}</small></div>
 </div></footer>
-<script src="/js/menu.js"></script>
+<script src="/js/menu.js?v={{ build.version }}"></script>
 </body>
 </html>
