@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-New project, nothing built yet. Spec of the new club website: `.scratch/site-coliege/spec.md` (gitignored, local only), with scoping notes and a benchmark of European club sites next to it.
+Work-in-progress site built with Eleventy (`npm start` to preview, `npm run build` to build into `_site/`). Pages in `site/`; every changing club fact (fees, contacts, links) lives only in `site/_data/club.json`, circuit colour levels in `site/_data/circuits.json`. Published automatically to GitHub Pages (https://wildpig09.github.io/coliege-site/, noindex while `versionDeTravail` is true) by `.github/workflows/pages.yml` on every push to master. The homepage mockup prototype lives only on the local branch `prototype-maquette-accueil`. Spec of the new club website: `.scratch/site-coliege/spec.md` (gitignored, local only), with scoping notes and a benchmark of European club sites next to it.
 
 - `outils/spec-en-pdf.mjs` turns a spec Markdown file into a CO Liège branded PDF using the installed Google Chrome (no dependency). Logo in `outils/images/`. Set `GARDER_HTML=1` to keep the intermediate HTML for visual checks.
 - `ressources/` holds the logos, the 3 Days of Belgium 2028 visuals and photos supplied by François. Never alter the club logo.
