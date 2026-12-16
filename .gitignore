@@ -1,0 +1,5 @@
+# Configuration locale de Claude Code (non publiée)
+.claude/
+skills-lock.json
+.scratch/
+node_modules/
