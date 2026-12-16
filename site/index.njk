@@ -1,0 +1,110 @@
+---
+layout: base.njk
+title: "CO Liège – Club de course d'orientation à Liège"
+description: "La course d'orientation à Liège : un sport nature pour tous les âges. Essayez sans être membre, en ville le vendredi soir ou en forêt, seul ou en famille."
+---
+<div class="hero"><div class="w">
+  <h1>La tête<br><span>et les jambes.</span></h1>
+  <p>La course d'orientation, un sport nature pour tous les âges.</p>
+  <div class="btns">
+    <a class="btn btn-o" href="/premiere-course/">Nouveau ? Commencez ici</a>
+    <a class="btn btn-w" href="#devenir-membre">Devenir membre</a>
+  </div>
+</div></div>
+
+<div class="bande3d" id="trois-days"><div class="w">
+  <b>{{ club.troisDays.nom }} <span>{{ club.troisDays.annee }}</span></b><span>{{ club.troisDays.dates }} · {{ club.troisDays.lieu }} · organisé par le CO Liège</span>
+  {% if club.liens.troisDays %}<a href="{{ club.liens.troisDays }}">Le site de l'événement →</a>{% else %}<a href="/img/3days-save-the-date.jpg">Voir le « Save the date » →</a>{% endif %}
+</div></div>
+
+<section class="blanc" id="pourquoi"><div class="w">
+  <div class="pq-haut">
+    <div>
+      <span class="eti">Pourquoi le CO Liège ?</span>
+      <h2 style="margin:6px 0 14px">Un club où l'on vient<br>autant pour courir<br>que pour se retrouver</h2>
+      <p>Une ambiance chaleureuse, des moments de convivialité après les courses, et une saison bien remplie : courses en Belgique, courses de plusieurs jours à l'étranger, stage, école, sprints d'été. Débutant ou confirmé, en loisir ou en compétition, chacun y trouve sa place.</p>
+      <div class="chiffres">
+        <div><b>≈ 200</b><small>membres</small></div>
+        <div><b>{{ club.ecole.ages }}</b><small>ans : l'école de CO</small></div>
+        <div><b>1</b><small>stage de club chaque année</small></div>
+      </div>
+    </div>
+    <div class="pq-photo" role="img" aria-label="Les membres du club réunis en forêt pendant le stage"><span class="tag">Stage du club</span></div>
+  </div>
+  <div class="raisons">
+    <div><h3>Une ambiance chaleureuse</h3>On se retrouve aux courses et aux relais, et on prolonge le plaisir à l'après-course.</div>
+    <div><h3>Des entraînements</h3>Des séances en automne et en hiver, en ville et en forêt, ouvertes à tous les membres.</div>
+    <div><h3>Stage et voyages</h3>Un stage de club chaque année, et des courses de plusieurs jours ou des semaines de course à l'étranger.</div>
+    <div><h3>Les Vendredis de l'orientation</h3>Les sprints d'été du vendredi soir, avec Hermathenae et l'OLVE, et le challenge Jean-Damien.</div>
+    <div><h3>Une école pour les jeunes</h3>Chaque vendredi, l'école de CO accueille les {{ club.ecole.ages }} ans au {{ club.ecole.lieu }}.</div>
+    <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
+  </div>
+</div></section>
+
+<section id="la-co"><div class="w co">
+  <div>
+    <span class="eti">La course d'orientation</span>
+    <h2 style="margin:6px 0 16px">Une carte, des balises,<br>et votre chemin</h2>
+    <p>Un sport nature qui allie la tête et les jambes. Avec une carte qui reproduit le terrain dans ses moindres détails, vous passez par toutes les balises du parcours, dans l'ordre, le plus vite possible.</p>
+    <p>Le plus souvent en forêt, parfois en ville sur un format court. Le secret : bien lire la carte et choisir vite le meilleur itinéraire.</p>
+  </div>
+  <div class="rass">
+    <div><b>Pas besoin d'être sportif</b>Beaucoup de débutants marchent. On avance à son rythme.</div>
+    <div><b>Pas de matériel à acheter</b>De bonnes chaussures et une tenue de sport suffisent. La carte est fournie.</div>
+    <div><b>Vous ne connaissez personne ?</b>Le club accueille les nouveaux et répond à vos questions.</div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <span class="eti">Pour commencer</span>
+  <h2 style="margin-top:6px">Choisissez votre première fois</h2>
+  <div class="portes">
+    <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#56575b" stroke-width="3" aria-hidden="true"><use href="#crb"/></svg></div><div class="txt"><span class="eti">En ville · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, en ville ou en forêt, dans la province de Liège. {{ club.vendredis.distance | capitalize }} : moins de 30 minutes en courant, jusqu'à une heure en marchant. Initiation avec un moniteur, {{ club.vendredis.prix }} carte comprise.</p><a href="{{ club.liens.vendredis }}">Toutes les infos →</a></div></div>
+    <div class="porte"><div class="pic photo" role="img" aria-label="Une coureuse arrive à une balise orange et blanche en forêt"></div><div class="txt"><span class="eti">Nature · forêt</span><h3>En vraie forêt</h3><p>Venez nous rencontrer sur une des courses du calendrier, le week-end. Toutes les dates sont sur O'Punch.</p><a href="/premiere-course/">Votre première course →</a></div></div>
+    <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#6d7a2a" stroke-width="3" aria-hidden="true"><use href="#crb" transform="translate(-60 30)"/></svg></div><div class="txt"><span class="eti">Jeunes · {{ club.ecole.ages }} ans</span><h3>L'école de CO</h3><p>Tu as entre 8 et 16 ans ? Rendez-vous {{ club.ecole.quand }} au {{ club.ecole.lieu }}.</p><a href="#contact">Nous contacter →</a></div></div>
+    <div class="porte"><div class="pic"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#56575b" stroke-width="3" aria-hidden="true"><use href="#crb" transform="translate(30 -40)"/></svg></div><div class="txt"><span class="eti">Accompagné</span><h3>Poser une question</h3><p>Rejoignez le groupe WhatsApp des débutants, ou écrivez-nous.</p>{% if club.liens.whatsapp %}<a href="{{ club.liens.whatsapp }}">Rejoindre le groupe →</a>{% else %}<a href="#contact">Nous écrire →</a> <span class="todo">lien WhatsApp à fournir</span>{% endif %}</div></div>
+  </div>
+</div></section>
+
+<section class="circ"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/><use href="#crb" transform="translate(40 60)"/></svg><div class="w" style="position:relative">
+  <span class="eti" style="color:var(--co-vert)">Quel circuit choisir ?</span>
+  <h2 style="margin-top:6px">Comme sur les pistes <span>de ski</span></h2>
+  <p class="intro">Vert, bleu, rouge, noir : chaque circuit a une couleur qui indique sa difficulté pour trouver son chemin, pas sa longueur. Pour une première fois, prenez le vert.</p>
+  <div class="liste">
+    {% for c in circuits %}<div><b><span class="rond" style="background:{{ c.css }}{% if c.lettre == 'N' %};box-shadow:0 0 0 2px #fff{% endif %}">{{ c.lettre }}</span>{{ c.couleur }}</b><em>{{ c.principe }}</em>{{ c.court }}</div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:20px;position:relative"><a href="/premiere-course/">Votre première course pas à pas →</a></p>
+</div></section>
+
+<section id="devenir-membre"><div class="w membre">
+  <div>
+    <span class="eti">Rejoindre le club</span>
+    <h2 style="margin:6px 0 10px">Devenir membre</h2>
+    <p>Pas besoin d'être membre pour vos premières courses. Quand l'envie de continuer est là :</p>
+    <ol class="etapes">
+      <li><b>Essayez</b> quelques courses ou entraînements.</li>
+      <li><b>Affiliez-vous</b> : cotisation de <b>{{ club.cotisation.adulte }}</b> par an pour un adulte, <b>{{ club.cotisation.enfant }}</b> pour un enfant ({{ club.cotisation.comprend }}).</li>
+      <li><b>Profitez</b> des avantages : courses organisées par le club gratuites, {{ club.avantages.stage }} offerts pour le stage du club, {{ club.avantages.multiJours }} par an pour les courses internationales de plusieurs jours.</li>
+    </ol>
+    <p>Compte du club : <b>{{ club.compte }}</b> (BIC {{ club.bic }})</p>
+  </div>
+  <div>
+    <span class="eti">Déjà membre ?</span>
+    <h2 style="margin:6px 0 14px">L'essentiel</h2>
+    <details open><summary>Les entraînements</summary><p>Dates et inscriptions sur O'Punch. <a href="{{ club.liens.entrainements }}">Voir les entraînements du club →</a></p></details>
+    <details><summary>Cotisation et remboursements</summary><p>Cotisation : {{ club.cotisation.adulte }} (adulte), {{ club.cotisation.enfant }} (enfant). {{ club.avantages.coursesClub }}. {{ club.avantages.stage }} par membre pour le stage du club, {{ club.avantages.multiJours }} par an pour les courses internationales de plusieurs jours. Stages jeunes (sans revenus) et élites : {{ club.avantages.stagesJeunesElites }}.</p></details>
+    <details><summary>Le groupe WhatsApp</summary><p>Demandez à le rejoindre, une personne du club valide les entrées.</p></details>
+    <details><summary>L'hymne du club</summary><p>Cinq couplets signés Jean-Damien et Caro. <span class="todo">[paroles à reprendre du site actuel]</span></p></details>
+  </div>
+</div></section>
+
+<section class="blanc" id="contact"><div class="w">
+  <span class="eti">Contact</span>
+  <h2 style="margin-top:6px">Une question ? Écrivez-nous</h2>
+  <div class="contacts">
+    <div><b>Le club</b><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Écoles, groupes, entreprises : un besoin spécifique ? Contactez-nous.</small></div>
+    {% for p in club.contacts %}<div><b>{{ p.role }}</b>{{ p.nom }}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a><br>{% for t in p.tel %}<a href="tel:{{ t | tel }}" style="color:inherit;text-decoration:none">{{ t }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
+    {% endfor %}
+  </div>
+</div></section>

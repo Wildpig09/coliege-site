@@ -1,0 +1,45 @@
+{
+  "_lisezmoi": "Infos qui changent : c'est le SEUL endroit où les modifier. Elles s'affichent partout sur le site.",
+
+  "nom": "CO Liège",
+  "sousTitre": "Club de course d'orientation",
+  "versionDeTravail": true,
+
+  "email": "info@coliege.be",
+  "emailACreer": true,
+
+  "cotisation": { "adulte": "45 €", "enfant": "25 €", "comprend": "taxe FRSO et assurance Ethias comprises" },
+  "avantages": {
+    "coursesClub": "Inscriptions gratuites aux courses et relais organisés par le club",
+    "stage": "40 €",
+    "multiJours": "40 €",
+    "stagesJeunesElites": "50 % remboursés, maximum 150 € par stage et 500 € par an"
+  },
+  "compte": "BE50 0012 6131 2218",
+  "bic": "GEBABEBB",
+  "bce": "0874.463.413",
+  "siege": "",
+
+  "contacts": [
+    { "role": "Président", "nom": "François Hanzen", "email": "francois.hanzen@gmail.com", "tel": ["0497 65 67 10"] },
+    { "role": "Secrétaires", "nom": "B. & B. Vandermeulen", "email": "b.vandermeulen@skynet.be", "tel": ["04 367 15 96", "0472 35 49 85"] },
+    { "role": "Trésorière", "nom": "Séverine Vandermeulen", "email": "severinevdm@yahoo.fr", "tel": ["0494 98 73 38"] }
+  ],
+
+  "ecole": { "ages": "8-16", "quand": "chaque vendredi de 17h à 18h30", "lieu": "centre sportif du Blanc-Gravier" },
+
+  "vendredis": { "distance": "environ 3,5 km", "prix": "4 €", "supplementSurPlace": "1 €" },
+
+  "liens": {
+    "opunch": "https://www.opunch.org",
+    "entrainements": "https://www.opunch.org",
+    "vendredis": "https://coliege.be/sprint.php",
+    "whatsapp": "",
+    "facebook": "https://www.facebook.com/coliege/",
+    "instagram": "https://www.instagram.com/co.liege/",
+    "frso": "https://www.frso.be",
+    "troisDays": ""
+  },
+
+  "troisDays": { "nom": "3 Days of Belgium", "annee": "2028", "dates": "3 – 5 juin 2028", "lieu": "Lagland, Gaume" }
+}

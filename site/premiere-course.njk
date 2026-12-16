@@ -1,0 +1,70 @@
+---
+layout: base.njk
+permalink: /premiere-course/
+title: "Votre première course d'orientation pas à pas – CO Liège"
+description: "Choisir une course, choisir son circuit (vert, bleu, rouge, noir), s'inscrire sur O'Punch, quoi apporter et comment ça se passe sur place : le mode d'emploi pour débuter la course d'orientation à Liège."
+---
+<div class="entete-page"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#4a4b4e" stroke-width="2" aria-hidden="true"><use href="#crb"/><use href="#crb" transform="translate(40 60)" stroke="#5c6624"/></svg><div class="w" style="position:relative">
+  <span class="eti" style="color:var(--co-vert)">Nouveau ? Commencez ici</span>
+  <h1 style="margin-top:8px">Votre première course<br><span>pas à pas</span></h1>
+  <p>Pas besoin d'être membre, ni d'être sportif, ni de savoir lire une carte. Voici tout ce qu'il faut savoir pour vous lancer.</p>
+</div></div>
+
+<section><div class="w">
+  <ol class="pas">
+    <li>
+      <h2>Choisissez une course</h2>
+      <p>Toutes les courses, en Belgique, sont annoncées sur <a href="{{ club.liens.opunch }}">O'Punch</a>, le calendrier en ligne de la course d'orientation. Pour une première fois, deux bonnes options :</p>
+      <ul>
+        <li><b>Les Vendredis de l'orientation</b>, le vendredi soir au printemps et en été, dans la province de Liège : {{ club.vendredis.distance }}, une initiation avec un moniteur, {{ club.vendredis.prix }} carte comprise. <a href="{{ club.liens.vendredis }}">Toutes les infos →</a></li>
+        <li><b>Une course en forêt</b>, le week-end : la vraie course d'orientation, en pleine nature.</li>
+      </ul>
+    </li>
+
+    <li id="circuits">
+      <h2>Choisissez votre circuit</h2>
+      <p>À chaque course, plusieurs circuits partent en même temps. <b>Comme sur les pistes de ski</b>, leur couleur indique la difficulté pour trouver son chemin, <b>pas leur longueur</b>.</p>
+      <table class="tableau-circuits">
+        <thead><tr><th scope="col">Couleur</th><th scope="col">Le principe</th><th scope="col">Pour qui ?</th></tr></thead>
+        <tbody>
+        {% for c in circuits %}<tr><td><span class="rond" style="background:{{ c.css }}">{{ c.lettre }}</span>{{ c.couleur }}</td><td><b>{{ c.principe }}.</b> {{ c.long }}</td><td>{{ c.pourQui }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="astuce"><b>Notre conseil :</b> pour une première fois, prenez le vert, même si vous êtes sportif. Vous passerez au bleu dès la course suivante si c'était trop facile.</p>
+    </li>
+
+    <li>
+      <h2>Inscrivez-vous</h2>
+      <p>L'inscription se fait en ligne, sur la page de la course dans <a href="{{ club.liens.opunch }}">O'Punch</a>. Lisez bien l'invitation de la course : elle indique le lieu, les heures de départ et le prix.</p>
+      <p>Aux Vendredis de l'orientation, vous pouvez aussi vous inscrire sur place, pour {{ club.vendredis.supplementSurPlace }} de plus.</p>
+    </li>
+
+    <li>
+      <h2>Quoi apporter ?</h2>
+      <ul>
+        <li>Une tenue de sport et de bonnes chaussures. En forêt, des vêtements qui couvrent les jambes.</li>
+        <li>De quoi vous changer et une bouteille d'eau.</li>
+        <li>C'est tout : la carte est fournie.</li>
+      </ul>
+    </li>
+
+    <li>
+      <h2>Sur place</h2>
+      <img class="photo-page" src="/img/coureuse-balise.jpg" alt="Une coureuse arrive à une balise orange et blanche en forêt" width="1000" height="666" loading="lazy">
+      <ul>
+        <li>Suivez le fléchage jusqu'à l'accueil de la course.</li>
+        <li>Au départ, vous recevez votre carte avec votre parcours.</li>
+        <li>Passez par toutes les balises orange et blanc, dans l'ordre indiqué sur la carte. Marcher est permis !</li>
+        <li>Passez toujours par l'arrivée, même si vous abandonnez : les organisateurs savent ainsi que tout le monde est bien rentré.</li>
+      </ul>
+      <p class="astuce"><b>Vous ne savez pas lire une carte ?</b> Pas de souci : on apprend sur place. Aux Vendredis, un moniteur vous initie avant le départ, et les membres du club répondent volontiers à vos questions.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="blanc"><div class="w" style="text-align:center">
+  <h2>Une question avant de vous lancer ?</h2>
+  <p style="margin:12px 0 20px">Écrivez-nous, quelqu'un du club vous répondra.</p>
+  <a class="btn btn-o" href="/#contact">Nous contacter</a>
+</div></section>

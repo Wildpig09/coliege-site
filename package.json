@@ -1,0 +1,13 @@
+{
+  "name": "coliege-site",
+  "private": true,
+  "description": "Site du CO Liège, club de course d'orientation",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

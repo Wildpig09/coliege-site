@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if club.versionDeTravail %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="/img/groupe-stage-900.jpg">
+<meta property="og:locale" content="fr_BE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="crb">
+<path d="M-20 300C80 220 60 120 180 90S400 130 470 60 640 0 700-40"/><path d="M-20 340C100 260 90 160 210 130S420 170 500 100 660 40 720 0"/><path d="M-20 380C120 300 120 200 240 170S440 210 530 140 680 80 740 40"/><path d="M-20 420C140 340 150 240 270 210S460 250 560 180 700 120 760 80"/><path d="M-20 460C160 380 180 280 300 250S480 290 590 220 720 160 780 120"/><path d="M-20 500C180 420 210 320 330 290S500 330 620 260 740 200 800 160"/>
+</g></defs></svg>
+
+{% if club.versionDeTravail %}<div class="travail">Version de travail, à relire par les membres du club. Le vrai site reste <a href="https://coliege.be" style="color:inherit">coliege.be</a>.</div>{% endif %}
+
+<header class="entete"><div class="w">
+  <a class="marque-club" href="/"><img src="/img/logo-coliege.jpg" alt="Logo du CO Liège" width="132" height="66"><span><b>{{ club.nom }}</b>{{ club.sousTitre }}</span></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="/#la-co">La CO</a>
+    <a href="/premiere-course/">Première course</a>
+    <a href="/#pourquoi">Le club</a>
+    <a href="/#contact">Contact</a>
+    <a class="d3" href="/#trois-days">3 Days 2028</a>
+    <a class="btn btn-v" href="/#devenir-membre">Devenir membre</a>
+  </nav>
+</div></header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer class="pied"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#46474a" stroke-width="1.5" aria-hidden="true"><use href="#crb"/></svg><div class="w">
+  <div><span class="carte-logo"><img src="/img/logo-coliege.jpg" alt="CO Liège" width="80" height="40"></span><p style="margin-top:12px">{{ club.nom }} asbl · club de course d'orientation, membre de la FRSO.<br>Numéro d'entreprise {{ club.bce }}</p></div>
+  <div><h4>Le site</h4><a href="/premiere-course/">Votre première course pas à pas</a><br><a href="/#devenir-membre">Devenir membre</a><br><a href="/#trois-days">{{ club.troisDays.nom }} {{ club.troisDays.annee }}</a></div>
+  <div><h4>Ailleurs</h4><a href="{{ club.liens.opunch }}">O'Punch (calendrier et inscriptions)</a><br><a href="{{ club.liens.facebook }}">Facebook</a> · <a href="{{ club.liens.instagram }}">Instagram</a><br><a href="{{ club.liens.frso }}">FRSO</a></div>
+  <div><h4>Contact</h4><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}</small></div>
+</div></footer>
+<script src="/js/menu.js"></script>
+</body>
+</html>

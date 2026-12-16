@@ -1,0 +1,156 @@
+/* CO Liège : styles du site, d'après le brandbook (docs/brandbook) et la maquette A. */
+:root{--co-vert:#BCCB3A;--co-orange:#F39200;--co-gris:#87878A;--ardoise:#4A4B4E;--ardoise-fonce:#3A3B3D;--encre:#232426;--vert-texte:#6B7A12;--orange-texte:#B35F00;--creme:#F5F6EC;
+  --cv:#2E9E4F;--cb:#1F6FC5;--cr:#D62B2B;--cn:#1B1B1B;--t:"Barlow Condensed","Arial Narrow",sans-serif;--x:"Barlow",system-ui,sans-serif;--r:10px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font:17px/1.6 var(--x);color:var(--ardoise);background:var(--creme)}
+h1,h2,h3,h4{font-family:var(--t);color:var(--encre);line-height:1;margin:0}
+h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;text-transform:uppercase}
+h3{font-size:1.5rem;font-weight:800;text-transform:uppercase}
+p{margin:0 0 12px}
+a{color:var(--orange-texte)}
+img{max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.todo{background:#fde3c8;color:#8a4600;border-radius:4px;padding:0 5px;font-size:.9em}
+.btn{display:inline-block;font-family:var(--t);font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em;padding:12px 24px;border-radius:8px;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.1}
+.btn-o{background:var(--co-orange);color:var(--encre)}
+.btn-v{background:var(--co-vert);color:var(--encre)}
+.btn-w{border-color:#fff;color:#fff;background:transparent}
+.eti{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--vert-texte)}
+.rond{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 1rem var(--t);flex:none}
+.courbes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Bandeau « version de travail » (à retirer à la mise en ligne réelle) */
+.travail{background:var(--co-orange);color:var(--encre);font-size:.9rem;text-align:center;padding:6px 12px;font-weight:600}
+
+/* En-tête */
+.entete{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #e1e3d3}
+.entete .w{display:flex;align-items:center;gap:18px;height:86px}
+.marque-club{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque-club img{height:66px;display:block}
+.marque-club span{font:600 .95rem/1.15 var(--x);color:var(--ardoise);border-left:2px solid var(--co-vert);padding-left:12px}
+.marque-club span b{display:block;font:800 1.35rem/1 var(--t);color:var(--encre);text-transform:uppercase}
+.entete nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+.entete nav a{color:var(--encre);text-decoration:none;font-weight:600;font-size:.98rem}
+.entete nav a.d3{color:var(--orange-texte)}
+.entete nav .btn{font-size:1rem;padding:8px 16px}
+.burger{display:none;margin-left:auto;background:none;border:0;font-size:1.8rem;color:var(--encre);cursor:pointer;padding:6px 10px}
+@media(max-width:960px){
+  .entete .w{height:72px}.marque-club img{height:50px}.marque-club span{font-size:.8rem}.marque-club span b{font-size:1.1rem}
+  .burger{display:block}
+  .entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 18px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .entete nav a{padding:12px 0;border-bottom:1px solid #eceee2;font-size:1.05rem}
+  .entete nav .btn{margin-top:12px;text-align:center;border-bottom:0}
+  .entete.ouvert nav{display:flex}
+}
+
+/* Pied de page */
+.pied{background:var(--ardoise-fonce);color:#c9cac5;padding:40px 0 30px;font-size:.95rem;position:relative;overflow:hidden}
+.pied .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;position:relative}
+.pied h4{color:var(--co-vert);font-size:1.2rem;text-transform:uppercase;margin-bottom:8px}
+.pied a{color:#fff}
+.pied .carte-logo{display:inline-block;background:#fff;border-radius:8px;padding:4px 8px}
+.pied .carte-logo img{height:40px;display:block}
+
+/* Accueil : photo d'en-tête */
+.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;background:url('../img/groupe-stage.jpg') center 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,36,38,.9),rgba(35,36,38,.55) 45%,rgba(35,36,38,0) 75%),linear-gradient(180deg,transparent 55%,rgba(35,36,38,.65))}
+.hero .w{position:relative;padding-bottom:60px;width:100%}
+.hero h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,8vw,6.2rem);line-height:.9}
+.hero h1 span{color:var(--co-vert)}
+.hero p{color:#fff;font-size:1.3rem;max-width:520px;margin:14px 0 24px}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+.bande3d{background:var(--encre);color:#fff}
+.bande3d .w{display:flex;gap:8px 20px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.bande3d b{font:800 1.5rem var(--t);text-transform:uppercase}.bande3d b span{color:#E2600F}
+.bande3d a{margin-left:auto;color:var(--co-vert);font-weight:600}
+
+section{padding:72px 0}
+.blanc{background:#fff}
+
+/* Pourquoi le CO Liège */
+.pq-haut{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chiffres div{background:var(--ardoise-fonce);color:#e9eae6;border-radius:var(--r);padding:18px;text-align:center}
+.chiffres b{display:block;font:800 2.8rem/1 var(--t);color:var(--co-vert)}
+.chiffres small{font-size:.9rem}
+.raisons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.raisons div{background:var(--creme);border-radius:var(--r);padding:20px;border-top:5px solid var(--co-vert)}
+.raisons h3{font-size:1.3rem;margin-bottom:8px}
+.pq-photo{border-radius:var(--r);min-height:300px;background:url('../img/groupe-stage-900.jpg') center/cover;position:relative}
+.pq-photo .tag{position:absolute;left:12px;bottom:12px;background:var(--encre);color:#fff;font-size:.8rem;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:4px;text-transform:uppercase}
+
+/* La CO */
+.co{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.rass{display:grid;gap:12px}
+.rass div{background:#fff;border-radius:var(--r);padding:14px 18px;border-left:5px solid var(--co-vert)}
+.rass b{font:700 1.2rem var(--t);color:var(--encre);display:block}
+
+/* Portes d'entrée */
+.portes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.porte{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:6px solid var(--co-vert);display:flex;flex-direction:column}
+.porte .pic{height:150px;background:var(--ardoise-fonce);position:relative;overflow:hidden}
+.porte .pic.photo{background:url('../img/coureuse-balise.jpg') center 35%/cover}
+.porte .txt{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.porte h3{margin:4px 0 8px}
+.porte a{margin-top:auto;font-weight:600}
+
+/* Les circuits */
+.circ{background:var(--ardoise-fonce);color:#e9eae6;position:relative;overflow:hidden}
+.circ h2{color:#fff}.circ h2 span{color:var(--co-vert)}
+.circ .intro{max-width:720px;margin-top:12px}
+.circ .liste{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative}
+.circ .liste div{background:rgba(255,255,255,.06);border-radius:var(--r);padding:18px}
+.circ .liste b{color:#fff;font:800 1.4rem var(--t);text-transform:uppercase;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.circ .liste em{display:block;font-style:normal;color:var(--co-vert);font-weight:600;margin-bottom:4px}
+.circ a{color:var(--co-vert);font-weight:600}
+
+/* Devenir membre */
+.membre{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.etapes{counter-reset:e;list-style:none;padding:0;margin:20px 0}
+.etapes li{counter-increment:e;position:relative;padding:0 0 18px 56px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;border:3px solid var(--co-orange);display:grid;place-items:center;font:800 1.2rem var(--t);color:var(--encre)}
+details{background:#fff;border-radius:var(--r);margin-bottom:10px;padding:14px 18px}
+summary{font:700 1.25rem var(--t);color:var(--encre);cursor:pointer;text-transform:uppercase}
+details p{margin:10px 0 0}
+
+/* Contacts */
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.contacts div{background:var(--creme);border-radius:var(--r);padding:18px}
+.contacts b{font:800 1.25rem var(--t);color:var(--encre);display:block;text-transform:uppercase}
+
+/* Page « Votre première course » */
+.entete-page{background:var(--ardoise-fonce);color:#e9eae6;position:relative;overflow:hidden;padding:56px 0}
+.entete-page h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95}
+.entete-page h1 span{color:var(--co-vert)}
+.entete-page p{max-width:640px;font-size:1.15rem;margin-top:14px}
+.pas{display:grid;gap:22px}
+.pas>li{list-style:none;background:#fff;border-radius:var(--r);padding:24px 24px 18px 84px;position:relative;counter-increment:p}
+.pas{counter-reset:p;padding:0;margin:0}
+.pas>li::before{content:counter(p);position:absolute;left:22px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--co-orange);color:var(--encre);display:grid;place-items:center;font:800 1.4rem var(--t)}
+.pas h2{font-size:1.8rem;margin-bottom:10px}
+.pas ul{margin:6px 0 12px;padding-left:20px}
+.tableau-circuits{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.98rem}
+.tableau-circuits th,.tableau-circuits td{text-align:left;padding:12px 10px;border-bottom:1px solid #e4e6d8;vertical-align:top}
+.tableau-circuits th{font:700 1rem var(--t);text-transform:uppercase;color:var(--encre)}
+.tableau-circuits td:first-child{white-space:nowrap;font:800 1.2rem var(--t);text-transform:uppercase;color:var(--encre)}
+.tableau-circuits .rond{width:30px;height:30px;font-size:.85rem;margin-right:8px;vertical-align:middle}
+.astuce{background:var(--creme);border-left:5px solid var(--co-vert);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:10px 0}
+.photo-page{border-radius:var(--r);width:100%;height:280px;object-fit:cover;object-position:center 70%;display:block;margin:6px 0 14px}
+
+@media(max-width:960px){
+  .pq-haut,.co,.membre{grid-template-columns:1fr}
+  .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:48px 0}
+  .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr}
+  .chiffres{gap:8px}.chiffres div{padding:14px 6px}.chiffres b{font-size:1.9rem}.chiffres small{font-size:.8rem}
+  .bande3d a{margin-left:0}
+  .pas>li{padding:72px 18px 14px}
+  .pas>li::before{left:18px;top:18px}
+  .tableau-circuits thead{display:none}
+  .tableau-circuits tr{display:block;border-bottom:1px solid #e4e6d8;padding:10px 0}
+  .tableau-circuits td{display:block;border:0;padding:2px 0}
+}
