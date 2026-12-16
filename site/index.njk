@@ -69,9 +69,9 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
 <section class="circ"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/><use href="#crb" transform="translate(40 60)"/></svg><div class="w" style="position:relative">
   <span class="eti" style="color:var(--co-vert)">Quel circuit choisir ?</span>
   <h2 style="margin-top:6px">Comme sur les pistes <span>de ski</span></h2>
-  <p class="intro">Vert, bleu, rouge, noir : chaque circuit a une couleur qui indique sa difficulté pour trouver son chemin, pas sa longueur. Pour une première fois, prenez le vert.</p>
+  <p class="intro">Vert, bleu, rouge, noir : chaque circuit a une couleur qui indique sa difficulté pour trouver son chemin, pas sa longueur. Chacun choisit selon son âge et son envie.</p>
   <div class="liste">
-    {% for c in circuits %}<div><b><span class="rond" style="background:{{ c.css }}{% if c.lettre == 'N' %};box-shadow:0 0 0 2px #fff{% endif %}">{{ c.lettre }}</span>{{ c.couleur }}</b><em>{{ c.principe }}</em>{{ c.court }}</div>
+    {% for c in circuits %}<div><b><span class="rond" style="background:{{ c.css }}{% if c.lettre == 'N' %};box-shadow:0 0 0 2px #fff{% endif %}">{{ c.lettre }}</span>{{ c.couleur }}</b><em>{{ c.principe }}</em>{{ c.court }}<small style="display:block;margin-top:8px;color:#fff"><b style="all:unset;font-weight:600">Pour qui ?</b> {{ c.pourQui }}</small></div>
     {% endfor %}
   </div>
   <p style="margin-top:20px;position:relative"><a href="/premiere-course/">Votre première course pas à pas →</a></p>

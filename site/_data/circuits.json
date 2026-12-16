@@ -1,27 +1,35 @@
 [
   {
-    "couleur": "Vert", "lettre": "V", "css": "var(--cv)",
+    "couleur": "Vert",
+    "lettre": "V",
+    "css": "var(--cv)",
     "principe": "On suit les chemins",
     "court": "Les balises sont le long de chemins bien visibles, avec une balise à chaque endroit où il faut tourner.",
     "long": "Les balises sont toujours le long de chemins ou de repères bien visibles, et il y a une balise à chaque endroit où il faut changer de direction. On n'a jamais besoin de deviner.",
-    "pourQui": "Une toute première fois, les enfants, les familles."
+    "pourQui": "Les enfants jusqu'à 10 ans (catégories H10 et D10)."
   },
   {
-    "couleur": "Bleu", "lettre": "B", "css": "var(--cb)",
+    "couleur": "Bleu",
+    "lettre": "B",
+    "css": "var(--cb)",
     "principe": "On choisit son chemin",
     "court": "On reste sur des repères bien visibles, mais c'est à vous de choisir lesquels enchaîner.",
     "long": "On reste sur des repères bien visibles (chemins, lisières, ruisseaux, clôtures), mais il n'y a plus une balise à chaque carrefour : c'est à vous de choisir quels repères enchaîner.",
-    "pourQui": "Après quelques circuits verts, ou pour un adulte sportif qui découvre."
+    "pourQui": "Les jeunes jusqu'à 12 ans (H12 et D12), ou les très grands débutants."
   },
   {
-    "couleur": "Rouge", "lettre": "R", "css": "var(--cr)",
+    "couleur": "Rouge",
+    "lettre": "R",
+    "css": "var(--cr)",
     "principe": "On ose couper à travers bois",
     "court": "Il y a toujours un itinéraire par les chemins, mais couper tout droit est plus rapide si on sait lire la carte.",
     "long": "Il existe toujours un itinéraire sûr par les chemins, mais couper tout droit à travers bois est plus rapide si on sait lire la carte. Les balises sont sur des éléments bien reconnaissables, près d'un repère clair.",
-    "pourQui": "Celles et ceux qui sont à l'aise avec la carte."
+    "pourQui": "Les jeunes jusqu'à 14 ans (H14 et D14), les adultes qui débutent, ou ceux qui veulent courir sans trop se prendre la tête."
   },
   {
-    "couleur": "Noir", "lettre": "N", "css": "var(--cn)",
+    "couleur": "Noir",
+    "lettre": "N",
+    "css": "var(--cn)",
     "principe": "On lit tout le terrain",
     "court": "Le plus technique : boussole et lecture fine du relief.",
     "long": "Le niveau le plus technique : on utilise tout le terrain, la boussole et la lecture fine du relief pour trouver la meilleure route.",
