@@ -9,10 +9,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Avant toute modification importante, propose-moi un plan et attends mon accord.
 - Après chaque étape qui fonctionne, propose-moi de faire un commit avec un message clair.
 - Ne mets jamais de mot de passe, de clé API ou de donnée sensible dans le code.
+- Chaque fois que tu crées ou mets à jour un cahier des charges (`.scratch/<feature>/spec.md`), génère aussi sa version PDF aux couleurs du CO Liège avec `node outils/spec-en-pdf.mjs <chemin du spec.md>`, vérifie le rendu, et donne-moi le chemin du PDF.
 
 ## Repository state
 
-New project, nothing built yet.
+New project, nothing built yet. Spec of the new club website: `.scratch/site-coliege/spec.md` (gitignored, local only), with scoping notes and a benchmark of European club sites next to it.
+
+- `outils/spec-en-pdf.mjs` turns a spec Markdown file into a CO Liège branded PDF using the installed Google Chrome (no dependency). Logo in `outils/images/`. Set `GARDER_HTML=1` to keep the intermediate HTML for visual checks.
+- `ressources/` holds the logos, the 3 Days of Belgium 2028 visuals and photos supplied by François. Never alter the club logo.
 
 ## Agent skills
 
