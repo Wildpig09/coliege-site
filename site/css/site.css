@@ -78,7 +78,7 @@ section{padding:72px 0}
 .raisons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
 .raisons div{background:var(--creme);border-radius:var(--r);padding:20px;border-top:5px solid var(--co-vert)}
 .raisons h3{font-size:1.3rem;margin-bottom:8px}
-.pq-photo{border-radius:var(--r);min-height:300px;background:url('../img/equipe-banderole.jpg') center/cover;position:relative}
+.pq-photo{border-radius:var(--r);min-height:300px;background:url('../img/club-3days-2022.jpg') center/cover;position:relative}
 .pq-photo .tag{position:absolute;left:12px;bottom:12px;background:var(--encre);color:#fff;font-size:.8rem;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:4px;text-transform:uppercase}
 
 /* La CO */
