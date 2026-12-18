@@ -1,0 +1,53 @@
+---
+layout: base.njk
+permalink: /vendredis/
+title: "Les Vendredis de l'orientation – courses du vendredi soir à Liège – CO Liège"
+description: "Le vendredi soir au printemps et en été, des courses d'orientation courtes en ville, dans les parcs et parfois en forêt, dans la province de Liège. Environ 3,5 km, initiation pour les débutants, 4 € carte comprise."
+---
+<div class="entete-page"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#4a4b4e" stroke-width="2" aria-hidden="true"><use href="#crb"/><use href="#crb" transform="translate(40 60)" stroke="#5c6624"/></svg><div class="w" style="position:relative">
+  <span class="eti" style="color:var(--co-vert)">Le vendredi soir · printemps et été</span>
+  <h1 style="margin-top:8px">Les Vendredis<br><span>de l'orientation</span></h1>
+  <p>Chaque année, le CO Liège, Hermathenae et l'OLVE organisent une quinzaine de courses courtes le vendredi soir, en ville, dans les parcs et parfois en forêt, dans la province de Liège. Rapide pour les coureurs, tranquille pour les marcheurs : un rendez-vous convivial pour toute la communauté des orienteurs, et la meilleure porte d'entrée pour découvrir le sport.</p>
+  <div class="btns" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn btn-o" href="{{ club.liens.vendredisSerie }}">Dates et inscriptions sur O'Punch</a>
+    <a class="btn btn-w" href="{{ club.liens.vendredisFacebook }}">Page Facebook</a>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <div class="infos-v">
+    <div><span class="eti">Le concept</span><h3>Court et accessible à tous</h3><p>{{ club.vendredis.distance | capitalize }} sur des cartes de ville ou mixtes, avec des parties boisées. Coureurs, marcheurs, débutants ou confirmés : les premiers bouclent leur parcours en une trentaine de minutes, les marcheurs en une heure environ.</p></div>
+    <div><span class="eti">Trois parcours</span><h3>À chacun le sien</h3><p><b>Découverte</b> : le plus facile, prévu pour les débutants, enfants et adultes.<br><b>Intermédiaire</b> : technique, mais moins physique.<br><b>Challenge</b> : plus long et plus technique.</p></div>
+    <div><span class="eti">Pour débuter</span><h3>Une initiation</h3><p>Une initiation avec un moniteur ou une monitrice est prévue à {{ club.vendredis.initiation }} pour les débutants, enfants comme adultes : demandez-la à l'accueil, puis partez sur le parcours Découverte.</p></div>
+    <div><span class="eti">Inscription</span><h3>{{ club.vendredis.prix }}, carte comprise</h3><p>L'inscription en ligne sur O'Punch est fortement recommandée, {{ club.vendredis.inscription }} : elle permet d'imprimer les bonnes cartes. Sur place le jour même : {{ club.vendredis.supplementSurPlace }} de plus. Pas de puce électronique ? Vous pouvez en louer une sur place.</p></div>
+    <div><span class="eti">L'horaire</span><h3>En soirée</h3><p>En général, l'accueil ouvre vers 17h15 et les départs sont libres {{ club.vendredis.departs }}. L'horaire et le lieu exact sont dans l'invitation de chaque course sur O'Punch.</p></div>
+    <div><span class="eti">Sur place</span><h3>Suivez les flèches</h3><p>Des panneaux fléchés rouge et blanc mènent jusqu'à l'accueil. En ville, le parking est souvent difficile : privilégiez les transports en commun. Pendant la course, respectez le code de la route et les consignes de l'invitation pour traverser.</p></div>
+  </div>
+  <p style="margin-top:18px;font-size:.95rem">Les cartes sont au 1:5 000, avec une équidistance de 5 m, selon les normes internationales du sprint. Pour aller plus loin : <a href="https://www.opunch.org/file/9708">les symboles des cartes de sprint</a> et <a href="https://www.opunch.org/file/9709">les règles du sprint</a> (PDF).</p>
+</div></section>
+
+<section class="blanc"><div class="w duo-v">
+  <div>
+    <span class="eti">Le challenge Jean-Damien</span>
+    <h2 style="margin:6px 0 14px">Un classement<br>sur toute la saison</h2>
+    <p>Vos 8 meilleurs résultats de la saison comptent pour le challenge Jean-Damien. Un second classement, réservé aux affiliés, tient compte de l'âge et du sexe : tout le monde peut viser une belle place. Les résultats de chaque soirée et le classement provisoire sont sur O'Punch.</p>
+    <p><a href="{{ club.liens.vendredisSerie }}">Le classement du challenge sur O'Punch →</a><br><a href="/vendredis/palmares/">Le palmarès des éditions précédentes →</a></p>
+  </div>
+  <div>
+    <span class="eti">Renseignements</span>
+    <h2 style="margin:6px 0 14px">Une question ?</h2>
+    <p><b>{{ club.vendredis.contact.nom }}</b><br><a href="mailto:{{ club.vendredis.contact.email }}">{{ club.vendredis.contact.email }}</a><br>{% for t in club.vendredis.contact.tel %}<a href="tel:{{ t | tel }}" style="color:inherit;text-decoration:none;white-space:nowrap">{{ t }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <span class="eti">Les organisateurs</span>
+    <div class="partenaires">
+      <img src="/img/logo-coliege.jpg" alt="CO Liège" width="132" height="66">
+      <img src="/img/partenaire-hermathenae.png" alt="Hermathenae">
+      <img src="/img/partenaire-olve.png" alt="OLVE">
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w" style="text-align:center">
+  <h2>Première fois ?</h2>
+  <p style="margin:12px auto 20px;max-width:620px">Pas besoin d'être membre ni d'avoir déjà couru. Pour tout savoir avant de vous lancer, suivez le guide.</p>
+  <a class="btn btn-o" href="/premiere-course/">Votre première course pas à pas</a>
+</div></section>

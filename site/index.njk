@@ -17,42 +17,6 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   {% if club.liens.troisDays %}<a href="{{ club.liens.troisDays }}">Le site de l'événement →</a>{% else %}<a href="/img/3days-save-the-date.jpg">Voir le « Save the date » →</a>{% endif %}
 </div></div>
 
-<section class="blanc" id="pourquoi"><div class="w">
-  <div class="pq-haut">
-    <div>
-      <span class="eti">Pourquoi le CO Liège ?</span>
-      <h2 style="margin:6px 0 14px">Un club où l'on vient<br>autant pour courir<br>que pour se retrouver</h2>
-      <p>Une ambiance chaleureuse, des moments de convivialité après les courses, et une saison bien remplie : courses en Belgique, courses de plusieurs jours à l'étranger, stage, école, sprints d'été. Débutant ou confirmé, en loisir ou en compétition, chacun y trouve sa place.</p>
-      <div class="chiffres">
-        <div><b>≈ 200</b><small>membres</small></div>
-        <div><b>{{ club.ecole.ages }}</b><small>ans : l'école de CO</small></div>
-        <div><b>1</b><small>stage de club chaque année</small></div>
-      </div>
-    </div>
-    <div class="pq-photo" role="img" aria-label="Les membres du club en t-shirts verts aux 3 Days of Belgium 2022"><span class="tag">Le club aux 3 Days of Belgium 2022</span></div>
-  </div>
-  <div class="raisons">
-    <div><h3>Une ambiance chaleureuse</h3>On se retrouve aux courses et aux relais, et on prolonge le plaisir à l'après-course.</div>
-    <div><h3>Des entraînements</h3>Des séances en automne et en hiver, en ville et en forêt, ouvertes à tous les membres.</div>
-    <div><h3>Stage et voyages</h3>Un stage de club chaque année, et des courses de plusieurs jours ou des semaines de course à l'étranger.</div>
-    <div><h3>Les Vendredis de l'orientation</h3>Les sprints d'été du vendredi soir, avec Hermathenae et l'OLVE, et le challenge Jean-Damien.</div>
-    <div><h3>Une école pour les jeunes</h3>Chaque vendredi, l'école de CO accueille les {{ club.ecole.ages }} ans au {{ club.ecole.lieu }}.</div>
-    <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
-  </div>
-  <div class="haut-niveau"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg>
-    <div style="position:relative">
-      <span class="eti" style="color:var(--co-vert)">Du loisir au haut niveau</span>
-      <h3>Tous les niveaux, <span>jusqu'à l'équipe nationale</span></h3>
-      <p>Au CO Liège, la convivialité passe avant tout, pour tous les âges et tous les niveaux. Le club soutient aussi ses athlètes de haut niveau, dont plusieurs portent le maillot de l'équipe belge. <span class="todo">[prénoms après accord des athlètes]</span></p>
-    </div>
-    <div class="athletes">
-      <figure><img src="/img/athlete-1.jpg" alt="Un athlète du club en course" width="667" height="683" loading="lazy"></figure>
-      <figure><img src="/img/athlete-2.jpg" alt="Un athlète du club en maillot de l'équipe belge" width="455" height="634" loading="lazy"></figure>
-      <figure><img src="/img/athlete-3.jpg" alt="Un jeune athlète du club en maillot de l'équipe belge" width="623" height="621" loading="lazy"></figure>
-    </div>
-  </div>
-</div></section>
-
 <section id="la-co"><div class="w co">
   <div>
     <span class="eti">La course d'orientation</span>
@@ -92,9 +56,9 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <span class="eti">Pour commencer</span>
   <h2 style="margin-top:6px">Choisissez votre première fois</h2>
   <div class="portes">
-    <div class="porte"><div class="pic"><img src="/img/coureur-ville.jpg" alt="Un coureur du club, souriant, sur un parcours en ville" loading="lazy" style="object-position:center 30%"></div><div class="txt"><span class="eti">En ville · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, en ville ou en forêt, dans la province de Liège. {{ club.vendredis.distance | capitalize }} : moins de 30 minutes en courant, jusqu'à une heure en marchant. Initiation avec un moniteur, {{ club.vendredis.prix }} carte comprise.</p><a href="{{ club.liens.vendredis }}">Toutes les infos →</a></div></div>
+    <div class="porte"><div class="pic"><img src="/img/coureur-ville.jpg" alt="Un coureur du club, souriant, sur un parcours en ville" loading="lazy" style="object-position:center 30%"></div><div class="txt"><span class="eti">Ville · parc · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, surtout en ville ou dans un parc. {{ club.vendredis.distance | capitalize }}, avec une initiation pour les débutants.</p><a href="{{ club.liens.vendredis }}">Les Vendredis de l'orientation →</a></div></div>
     <div class="porte"><div class="pic"><img src="/img/coureuse-foret.jpg" alt="Une coureuse du club en forêt, la carte à la main" loading="lazy" style="object-position:center 25%"></div><div class="txt"><span class="eti">Nature · forêt</span><h3>En vraie forêt</h3><p>Venez nous rencontrer sur une des courses du calendrier, le week-end. Toutes les dates sont sur O'Punch.</p><a href="/premiere-course/">Votre première course →</a></div></div>
-    <div class="porte"><div class="pic"><img src="/img/groupe-arrivee.jpg" alt="Petits et grands du club réunis derrière la banderole d'arrivée" loading="lazy" style="object-position:center 60%"></div><div class="txt"><span class="eti">Jeunes · {{ club.ecole.ages }} ans</span><h3>L'école de CO</h3><p>Tu as entre 8 et 16 ans ? Rendez-vous {{ club.ecole.quand }} au {{ club.ecole.lieu }}.</p><a href="#contact">Nous contacter →</a></div></div>
+    <div class="porte"><div class="pic"><img src="/img/groupe-arrivee.jpg" alt="Petits et grands du club réunis derrière la banderole d'arrivée" loading="lazy" style="object-position:center 60%"></div><div class="txt"><span class="eti">Jeunes · {{ club.ecole.ages }} ans</span><h3>L'école de CO</h3><p>Tu as entre 8 et 16 ans ? Rendez-vous {{ club.ecole.quand }} au {{ club.ecole.lieu }}.</p><a href="mailto:{{ club.ecole.contact.email }}">Contacter {{ club.ecole.contact.nom }} →</a></div></div>
     <div class="porte"><div class="pic"><img src="/img/aines-carte.jpg" alt="Deux membres du club lisent la carte ensemble" loading="lazy" style="object-position:center 35%"></div><div class="txt"><span class="eti">Accompagné</span><h3>Poser une question</h3><p>Rejoignez le groupe WhatsApp des débutants, ou écrivez-nous.</p>{% if club.liens.whatsapp %}<a href="{{ club.liens.whatsapp }}">Rejoindre le groupe →</a>{% else %}<a href="#contact">Nous écrire →</a> <span class="todo">lien WhatsApp à fournir</span>{% endif %}</div></div>
   </div>
 </div></section>
@@ -108,6 +72,42 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
     {% endfor %}
   </div>
   <p style="margin-top:20px;position:relative"><a href="/premiere-course/">Votre première course pas à pas →</a></p>
+</div></section>
+
+<section class="blanc" id="pourquoi"><div class="w">
+  <div class="pq-haut">
+    <div>
+      <span class="eti">Pourquoi le CO Liège ?</span>
+      <h2 style="margin:6px 0 14px">Un club où l'on vient<br>autant pour courir<br>que pour se retrouver</h2>
+      <p>Une ambiance chaleureuse, des moments de convivialité après les courses, et une saison bien remplie : courses en Belgique, courses de plusieurs jours à l'étranger, stage, école, Vendredis de l'orientation. Débutant ou confirmé, en loisir ou en compétition, chacun y trouve sa place.</p>
+      <div class="chiffres">
+        <div><b>≈ 200</b><small>membres</small></div>
+        <div><b>{{ club.ecole.ages }}</b><small>ans : l'école de CO</small></div>
+        <div><b>1</b><small>stage de club chaque année</small></div>
+      </div>
+    </div>
+    <div class="pq-photo" role="img" aria-label="Les membres du club en t-shirts verts aux 3 Days of Belgium 2022"><span class="tag">Le club aux 3 Days of Belgium 2022</span></div>
+  </div>
+  <div class="raisons">
+    <div><h3>Une ambiance chaleureuse</h3>On se retrouve aux courses et aux relais, et on prolonge le plaisir à l'après-course.</div>
+    <div><h3>Des activités toute l'année</h3>Entraînements, courses et organisations du club : <a href="{{ club.liens.activitesClub }}">toutes les activités du club sur O'Punch →</a></div>
+    <div><h3>Stage et voyages</h3>Un stage de club chaque année, et des courses de plusieurs jours ou des semaines de course à l'étranger.</div>
+    <div><h3>Les Vendredis de l'orientation</h3>Les courses du vendredi soir, avec Hermathenae et l'OLVE, et le challenge Jean-Damien. <a href="{{ club.liens.vendredis }}">En savoir plus →</a></div>
+    <div><h3>Une école pour les jeunes</h3>Chaque vendredi, l'école de CO accueille les {{ club.ecole.ages }} ans au {{ club.ecole.lieu }}.</div>
+    <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
+  </div>
+  <div class="haut-niveau"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg>
+    <div style="position:relative">
+      <span class="eti" style="color:var(--co-vert)">Du loisir au haut niveau</span>
+      <h3>Tous les niveaux, <span>jusqu'à l'équipe nationale</span></h3>
+      <p>Au CO Liège, la convivialité passe avant tout, pour tous les âges et tous les niveaux. Le club soutient aussi ses athlètes de haut niveau, dont plusieurs portent le maillot de l'équipe belge. <span class="todo">[prénoms après accord des athlètes]</span></p>
+    </div>
+    <div class="athletes">
+      <figure><img src="/img/athlete-1.jpg" alt="Un athlète du club en course" width="667" height="683" loading="lazy"></figure>
+      <figure><img src="/img/athlete-2.jpg" alt="Un athlète du club en maillot de l'équipe belge" width="455" height="634" loading="lazy"></figure>
+      <figure><img src="/img/athlete-3.jpg" alt="Un jeune athlète du club en maillot de l'équipe belge" width="623" height="621" loading="lazy"></figure>
+    </div>
+  </div>
 </div></section>
 
 <section id="devenir-membre"><div class="w membre">
@@ -125,10 +125,9 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <div>
     <span class="eti">Déjà membre ?</span>
     <h2 style="margin:6px 0 14px">L'essentiel</h2>
-    <details open><summary>Les entraînements</summary><p>Dates et inscriptions sur O'Punch. <a href="{{ club.liens.entrainements }}">Voir les entraînements du club →</a></p></details>
+    <details open><summary>Les activités du club</summary><p>Entraînements, courses et organisations du club, avec les dates et les inscriptions : <a href="{{ club.liens.activitesClub }}">voir sur O'Punch →</a></p></details>
     <details><summary>Cotisation et remboursements</summary><p>Cotisation : {{ club.cotisation.adulte }} (adulte), {{ club.cotisation.enfant }} (enfant). {{ club.avantages.coursesClub }}. {{ club.avantages.stage }} par membre pour le stage du club, {{ club.avantages.multiJours }} par an pour les courses internationales de plusieurs jours. Stages jeunes (sans revenus) et élites : {{ club.avantages.stagesJeunesElites }}.</p></details>
     <details><summary>Le groupe WhatsApp</summary><p>Demandez à le rejoindre, une personne du club valide les entrées.</p></details>
-    <details><summary>L'hymne du club</summary><p>Cinq couplets signés Jean-Damien et Caro. <span class="todo">[paroles à reprendre du site actuel]</span></p></details>
   </div>
 </div></section>
 
@@ -136,8 +135,9 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <span class="eti">Contact</span>
   <h2 style="margin-top:6px">Une question ? Écrivez-nous</h2>
   <div class="contacts">
-    <div><b>Le club</b><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Écoles, groupes, entreprises : un besoin spécifique ? Contactez-nous.</small></div>
-    {% for p in club.contacts %}<div><b>{{ p.role }}</b>{{ p.nom }}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a><br>{% for t in p.tel %}<a href="tel:{{ t | tel }}" style="color:inherit;text-decoration:none">{{ t }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
+    <div class="club"><b>Le club</b><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<p><small>Écoles, groupes, entreprises : un besoin spécifique ? Contactez-nous.</small></p>
+      <div class="reseaux"><a href="{{ club.liens.facebook }}">Facebook</a><a href="{{ club.liens.instagram }}">Instagram</a></div></div>
+    {% for p in club.contacts %}<div class="personne">{% if p.photo %}<img src="/img/{{ p.photo }}" alt="{{ p.nom }}" loading="lazy">{% endif %}<div><b>{{ p.role }}</b>{{ p.nom }}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a><br>{% for t in p.tel %}<a href="tel:{{ t | tel }}" class="tel">{{ t }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div></div>
     {% endfor %}
   </div>
 </div></section>

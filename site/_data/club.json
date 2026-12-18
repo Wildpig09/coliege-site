@@ -1,14 +1,15 @@
 {
   "_lisezmoi": "Infos qui changent : c'est le SEUL endroit où les modifier. Elles s'affichent partout sur le site.",
-
   "nom": "CO Liège",
   "sousTitre": "Club de course d'orientation",
   "versionDeTravail": true,
-
   "email": "info@coliege.be",
   "emailACreer": true,
-
-  "cotisation": { "adulte": "45 €", "enfant": "25 €", "comprend": "taxe FRSO et assurance Ethias comprises" },
+  "cotisation": {
+    "adulte": "45 €",
+    "enfant": "25 €",
+    "comprend": "taxe FRSO et assurance Ethias comprises"
+  },
   "avantages": {
     "coursesClub": "Inscriptions gratuites aux courses et relais organisés par le club",
     "stage": "40 €",
@@ -19,27 +20,83 @@
   "bic": "GEBABEBB",
   "bce": "0874.463.413",
   "siege": "",
-
   "contacts": [
-    { "role": "Président", "nom": "François Hanzen", "email": "francois.hanzen@gmail.com", "tel": ["0497 65 67 10"] },
-    { "role": "Secrétaires", "nom": "B. & B. Vandermeulen", "email": "b.vandermeulen@skynet.be", "tel": ["04 367 15 96", "0472 35 49 85"] },
-    { "role": "Trésorière", "nom": "Séverine Vandermeulen", "email": "severinevdm@yahoo.fr", "tel": ["0494 98 73 38"] }
+    {
+      "role": "Président",
+      "nom": "François Hanzen",
+      "email": "francois.hanzen@gmail.com",
+      "tel": [
+        "0497 65 67 10"
+      ],
+      "photo": "bureau-hanzen.jpg"
+    },
+    {
+      "role": "Secrétaires",
+      "nom": "B. & B. Vandermeulen",
+      "email": "b.vandermeulen@skynet.be",
+      "tel": [
+        "04 367 15 96",
+        "0472 35 49 85"
+      ],
+      "photo": "bureau-vandermeulen.jpg"
+    },
+    {
+      "role": "Trésorière",
+      "nom": "Séverine Vandermeulen",
+      "email": "severinevdm@yahoo.fr",
+      "tel": [
+        "0494 98 73 38"
+      ],
+      "photo": "bureau-severine.jpg"
+    }
   ],
-
-  "ecole": { "ages": "8-16", "quand": "chaque vendredi de 17h à 18h30", "lieu": "centre sportif du Blanc-Gravier" },
-
-  "vendredis": { "distance": "environ 3,5 km", "prix": "4 €", "supplementSurPlace": "1 €" },
-
+  "ecole": {
+    "ages": "8-16",
+    "quand": "chaque vendredi de 17h à 18h30",
+    "lieu": "centre sportif du Blanc-Gravier",
+    "contact": {
+      "nom": "Aline",
+      "email": "aline.hermans.mazy@gmail.com"
+    }
+  },
+  "vendredis": {
+    "distance": "environ 3,5 km",
+    "prix": "4 €",
+    "supplementSurPlace": "1 €",
+    "initiation": "18h15",
+    "departs": "entre 17h30 et 19h00",
+    "inscription": "jusqu'à l'avant-veille (mercredi minuit)",
+    "partenaires": [
+      "Hermathenae",
+      "OLVE"
+    ],
+    "contact": {
+      "nom": "Bruno Vandermeulen",
+      "email": "b.vandermeulen@skynet.be",
+      "tel": [
+        "04 367 15 96",
+        "0495 63 36 55",
+        "0472 35 49 85"
+      ]
+    }
+  },
   "liens": {
     "opunch": "https://www.opunch.org",
-    "entrainements": "https://www.opunch.org",
-    "vendredis": "https://coliege.be/sprint.php",
+    "vendredis": "/vendredis/",
     "whatsapp": "",
     "facebook": "https://www.facebook.com/coliege/",
     "instagram": "https://www.instagram.com/co.liege/",
     "frso": "https://www.frso.be",
-    "troisDays": ""
+    "troisDays": "",
+    "activitesClub": "https://www.opunch.org/events/?level3=16&level2=1&level1=3&fromdate=&level=&registration=ALL&show=list&start=0&orgview=3",
+    "vendredisSerie": "https://www.opunch.org/serie/142",
+    "vendredisFacebook": "https://www.facebook.com/vendredisdelorientation"
   },
-
-  "troisDays": { "nom": "3 Days of Belgium", "annee": "2028", "dates": "3 – 5 juin 2028", "lieu": "Lagland, Gaume" }
+  "troisDays": {
+    "nom": "3 Days of Belgium",
+    "annee": "2028",
+    "dates": "3 – 5 juin 2028",
+    "lieu": "Lagland, Gaume"
+  },
+  "urlSite": "https://wildpig09.github.io/coliege-site"
 }

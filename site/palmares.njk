@@ -1,0 +1,22 @@
+---
+layout: base.njk
+permalink: /vendredis/palmares/
+title: "Palmarès du challenge Jean-Damien – Vendredis de l'orientation – CO Liège"
+description: "Les podiums du challenge Jean-Damien, le classement des Vendredis de l'orientation, depuis la première édition."
+---
+<div class="entete-page"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#4a4b4e" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg><div class="w" style="position:relative">
+  <span class="eti" style="color:var(--co-vert)"><a href="/vendredis/" style="color:inherit">Les Vendredis de l'orientation</a></span>
+  <h1 style="margin-top:8px">Le palmarès<br><span>du challenge Jean-Damien</span></h1>
+  <p>Les podiums de toutes les éditions des Vendredis de l'orientation.</p>
+</div></div>
+
+<section><div class="w">
+  <table class="palmares">
+    <thead><tr><th scope="col">Édition</th><th scope="col">1<sup>er</sup></th><th scope="col">2<sup>e</sup></th><th scope="col">3<sup>e</sup></th></tr></thead>
+    <tbody>
+    {% for e in palmares %}<tr><td>{{ e.annee }}</td>{% if e.deuxieme %}<td>{{ e.premier }}</td><td>{{ e.deuxieme }}</td>{% else %}<td colspan="2">{{ e.premier }}</td>{% endif %}<td>{{ e.troisieme }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:20px"><a href="/vendredis/">← Retour aux Vendredis de l'orientation</a></p>
+</div></section>

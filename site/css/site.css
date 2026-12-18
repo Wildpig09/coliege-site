@@ -32,11 +32,11 @@ img{max-width:100%}
 .marque-club span{font:600 .95rem/1.15 var(--x);color:var(--ardoise);border-left:2px solid var(--co-vert);padding-left:12px}
 .marque-club span b{display:block;font:800 1.35rem/1 var(--t);color:var(--encre);text-transform:uppercase}
 .entete nav{margin-left:auto;display:flex;gap:22px;align-items:center}
-.entete nav a{color:var(--encre);text-decoration:none;font-weight:600;font-size:.98rem}
+.entete nav a{color:var(--encre);text-decoration:none;font-weight:600;font-size:.98rem;white-space:nowrap}
 .entete nav a.d3{color:var(--orange-texte)}
 .entete nav .btn{font-size:1rem;padding:8px 16px}
 .burger{display:none;margin-left:auto;background:none;border:0;font-size:1.8rem;color:var(--encre);cursor:pointer;padding:6px 10px}
-@media(max-width:960px){
+@media(max-width:1120px){
   .entete .w{height:72px}.marque-club img{height:50px}.marque-club span{font-size:.8rem}.marque-club span b{font-size:1.1rem}
   .burger{display:block}
   .entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 18px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
@@ -54,7 +54,8 @@ img{max-width:100%}
 .pied .carte-logo img{height:40px;display:block}
 
 /* Accueil : photo d'en-tête */
-.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;background:url('../img/groupe-stage.jpg') center 30%/cover}
+.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;background:url('../img/groupe-stage-800.jpg') center 30%/cover}
+@media(min-width:801px){.hero{background-image:url('../img/groupe-stage.jpg')}}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,36,38,.9),rgba(35,36,38,.55) 45%,rgba(35,36,38,0) 75%),linear-gradient(180deg,transparent 55%,rgba(35,36,38,.65))}
 .hero .w{position:relative;padding-bottom:60px;width:100%}
 .hero h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,8vw,6.2rem);line-height:.9}
@@ -133,8 +134,15 @@ details p{margin:10px 0 0}
 
 /* Contacts */
 .contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
-.contacts div{background:var(--creme);border-radius:var(--r);padding:18px}
+.contacts>div{background:var(--creme);border-radius:var(--r);overflow:hidden}
+.contacts .club{padding:18px;background:var(--ardoise-fonce);color:#e9eae6}
+.contacts .club b{color:#fff}.contacts .club a{color:var(--co-vert)}.contacts .club p{margin:10px 0 0}
+.contacts .personne img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:center 25%;display:block}
+.contacts .personne>div{padding:14px 18px 18px}
 .contacts b{font:800 1.25rem var(--t);color:var(--encre);display:block;text-transform:uppercase}
+.contacts .tel{color:inherit;text-decoration:none;white-space:nowrap}
+.reseaux{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.reseaux a{display:inline-block;border:2px solid var(--co-vert);border-radius:8px;padding:6px 12px;font:700 1rem var(--t);text-transform:uppercase;text-decoration:none}
 
 /* Page « Votre première course » */
 .entete-page{background:var(--ardoise-fonce);color:#e9eae6;position:relative;overflow:hidden;padding:56px 0}
@@ -170,3 +178,17 @@ details p{margin:10px 0 0}
   .tableau-circuits tr{display:block;border-bottom:1px solid #e4e6d8;padding:10px 0}
   .tableau-circuits td{display:block;border:0;padding:2px 0}
 }
+
+/* Page des Vendredis */
+.infos-v{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.infos-v>div{background:#fff;border-radius:var(--r);padding:20px;border-top:5px solid var(--co-orange)}
+.infos-v h3{font-size:1.4rem;margin:4px 0 8px}
+.duo-v{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.partenaires{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.partenaires img{height:56px;width:auto}
+.palmares{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden}
+.palmares th,.palmares td{text-align:left;padding:10px 14px;border-bottom:1px solid #e4e6d8}
+.palmares th{font:700 1.05rem var(--t);text-transform:uppercase;color:var(--encre);background:var(--creme)}
+.palmares td:first-child{font:800 1.2rem var(--t);color:var(--encre)}
+@media(max-width:960px){.infos-v{grid-template-columns:1fr 1fr}.duo-v{grid-template-columns:1fr}}
+@media(max-width:600px){.infos-v{grid-template-columns:1fr}.palmares th,.palmares td{padding:8px 6px;font-size:.9rem}}

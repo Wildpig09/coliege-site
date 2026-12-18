@@ -8,7 +8,11 @@
 {% if club.versionDeTravail %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
-<meta property="og:image" content="/img/groupe-stage-900.jpg">
+<meta property="og:image" content="{{ club.urlSite }}/img/og-coliege.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{{ club.urlSite }}{{ page.url }}">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:locale" content="fr_BE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +32,7 @@
   <nav id="menu" aria-label="Menu principal">
     <a href="/#la-co">La CO</a>
     <a href="/premiere-course/">Première course</a>
+    <a href="/vendredis/">Vendredis</a>
     <a href="/#pourquoi">Le club</a>
     <a href="/#contact">Contact</a>
     <a class="d3" href="/#trois-days">3 Days 2028</a>
@@ -41,8 +46,8 @@
 
 <footer class="pied"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#46474a" stroke-width="1.5" aria-hidden="true"><use href="#crb"/></svg><div class="w">
   <div><span class="carte-logo"><img src="/img/logo-coliege.jpg" alt="CO Liège" width="80" height="40"></span><p style="margin-top:12px">{{ club.nom }} asbl · club de course d'orientation, membre de la FRSO.<br>Numéro d'entreprise {{ club.bce }}</p></div>
-  <div><h4>Le site</h4><a href="/premiere-course/">Votre première course pas à pas</a><br><a href="/#devenir-membre">Devenir membre</a><br><a href="/#trois-days">{{ club.troisDays.nom }} {{ club.troisDays.annee }}</a></div>
-  <div><h4>Ailleurs</h4><a href="{{ club.liens.opunch }}">O'Punch (calendrier et inscriptions)</a><br><a href="{{ club.liens.facebook }}">Facebook</a> · <a href="{{ club.liens.instagram }}">Instagram</a><br><a href="{{ club.liens.frso }}">FRSO</a></div>
+  <div><h4>Le site</h4><a href="/premiere-course/">Votre première course pas à pas</a><br><a href="/vendredis/">Les Vendredis de l'orientation</a><br><a href="/#devenir-membre">Devenir membre</a><br><a href="/#trois-days">{{ club.troisDays.nom }} {{ club.troisDays.annee }}</a></div>
+  <div><h4>Ailleurs</h4><a href="{{ club.liens.opunch }}">O'Punch (calendrier et inscriptions)</a><br><a href="{{ club.liens.facebook }}">Facebook du club</a> · <a href="{{ club.liens.instagram }}">Instagram</a><br><a href="{{ club.liens.vendredisFacebook }}">Facebook des Vendredis</a><br><a href="{{ club.liens.frso }}">FRSO</a></div>
   <div><h4>Contact</h4><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}</small></div>
 </div></footer>
 <script src="/js/menu.js?v={{ build.version }}"></script>
