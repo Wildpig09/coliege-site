@@ -89,7 +89,8 @@
     "troisDays": "",
     "activitesClub": "https://www.opunch.org/events/?level3=16&level2=1&level1=3&fromdate=&level=&registration=ALL&show=list&start=0&orgview=3",
     "vendredisSerie": "https://www.opunch.org/serie/142",
-    "vendredisFacebook": "https://www.facebook.com/vendredisdelorientation"
+    "vendredisFacebook": "https://www.facebook.com/vendredisdelorientation",
+    "vendredisHistorique": "https://coliege.be/sprint.php"
   },
   "troisDays": {
     "nom": "3 Days of Belgium",

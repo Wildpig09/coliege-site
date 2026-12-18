@@ -7,7 +7,7 @@ description: "Les podiums du challenge Jean-Damien, le classement des Vendredis 
 <div class="entete-page"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#4a4b4e" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg><div class="w" style="position:relative">
   <span class="eti" style="color:var(--co-vert)"><a href="/vendredis/" style="color:inherit">Les Vendredis de l'orientation</a></span>
   <h1 style="margin-top:8px">Le palmarès<br><span>du challenge Jean-Damien</span></h1>
-  <p>Les podiums de toutes les éditions des Vendredis de l'orientation.</p>
+  <p>Les podiums de toutes les éditions des Vendredis de l'orientation. Pour tout le détail, voir <a href="{{ club.liens.vendredisHistorique }}" style="color:var(--co-vert)">l'historique complet des Vendredis</a>.</p>
 </div></div>
 
 <section><div class="w">
@@ -18,5 +18,6 @@ description: "Les podiums du challenge Jean-Damien, le classement des Vendredis 
     {% endfor %}
     </tbody>
   </table>
+  <p style="margin-top:18px"><a href="{{ club.liens.vendredisHistorique }}">Tout le détail de l'historique des Vendredis →</a></p>
   <p style="margin-top:20px"><a href="/vendredis/">← Retour aux Vendredis de l'orientation</a></p>
 </div></section>
