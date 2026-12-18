@@ -200,3 +200,11 @@ details p{margin:10px 0 0}
 .palmares td:first-child{font:800 1.2rem var(--t);color:var(--encre)}
 @media(max-width:960px){.infos-v{grid-template-columns:1fr 1fr}.duo-v{grid-template-columns:1fr}}
 @media(max-width:600px){.infos-v{grid-template-columns:1fr}.palmares th,.palmares td{padding:8px 6px;font-size:.9rem}}
+
+/* Image agrandie (cartes, Save the date) */
+.cartes a{cursor:zoom-in}
+.loupe{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh;overflow:visible}
+.loupe::backdrop{background:rgba(20,21,22,.88)}
+.loupe img{display:block;max-width:96vw;max-height:92vh;width:auto;height:auto;border-radius:8px;background:#fff}
+.loupe button{position:fixed;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--encre);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.loupe button:hover{background:var(--co-vert)}

@@ -50,5 +50,6 @@
   <div><h4>Contact</h4><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}</small></div>
 </div></footer>
 <script src="/js/menu.js?v={{ build.version }}"></script>
+<script src="/js/loupe.js?v={{ build.version }}"></script>
 </body>
 </html>
