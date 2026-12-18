@@ -63,6 +63,7 @@ img{max-width:100%}
 .hero p{color:#fff;font-size:1.3rem;max-width:520px;margin:14px 0 24px}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
 .bande3d{background:var(--co-orange);color:var(--encre)}
+.bande3d .w>span{font-weight:600}
 .bande3d .w{display:flex;gap:8px 20px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .bande3d b{font:800 1.5rem var(--t);text-transform:uppercase}.bande3d b span{background:var(--encre);color:var(--co-orange);padding:0 6px;border-radius:4px}
 .bande3d a{margin-left:auto;color:var(--encre);font-weight:700}
