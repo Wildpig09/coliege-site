@@ -1,6 +1,6 @@
 // Agrandir une image (cartes, « Save the date ») dans une fenêtre par-dessus la page.
 // On ferme avec la croix, en cliquant à côté, avec Échap ou avec le bouton « retour » du navigateur.
-const liens = document.querySelectorAll('main a[href$=".png"], main a[href$=".jpg"]');
+const liens = document.querySelectorAll('a[href$=".png"], a[href$=".jpg"]');
 if (liens.length) {
   const fenetre = document.createElement('dialog');
   fenetre.className = 'loupe';
