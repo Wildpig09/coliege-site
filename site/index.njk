@@ -20,7 +20,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
 {% set bientot = prochainement.evenements | aVenir %}
 {% if bientot.length %}
 <section class="blanc bientot"><div class="w">
-  <h3>Prochainement au club</h3>
+  <h3>Les prochaines activités du CO Liège</h3>
   <ol class="calendrier">
     {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{% if e.approx %}&nbsp;{% elif e.fin %}{{ e.date | dateFr("jour") }}-{{ e.fin | dateFr("jour") }}{% else %}{{ e.date | dateFr("jour") }}{% endif %}</span><b>{% if e.approx %}{{ e.approx }}{% elif e.fin %}{{ e.date | dateFr("num") }}-{{ e.fin | dateFr("num") }}{% else %}{{ e.date | dateFr("num") }}{% endif %}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small>{% if e.lien %}<a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a>{% else %}<span class="lieu">{{ e.titre }}</span>{% endif %}</div></li>
     {% endfor %}
@@ -29,15 +29,17 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
 </div></section>
 {% endif %}
 
-<section id="la-co"><div class="w co">
-  <div>
-    <span class="eti">La course d'orientation</span>
-    <h2 style="margin:6px 0 16px">Une carte, des balises,<br>et votre chemin</h2>
-    <p>Un sport nature qui allie la tête et les jambes. Avec une carte qui reproduit le terrain dans ses moindres détails, vous passez par toutes les balises du parcours, dans l'ordre, le plus vite possible.</p>
-    <p>Le plus souvent en forêt, parfois en ville sur un format court. Le secret : bien lire la carte et choisir vite le meilleur itinéraire.</p>
+<section id="la-co"><div class="w">
+  <div class="co">
+    <div>
+      <span class="eti">La course d'orientation</span>
+      <h2 style="margin:6px 0 16px">Une carte, des balises,<br>et votre chemin</h2>
+      <p>Un sport nature qui allie la tête et les jambes. Avec une carte qui reproduit le terrain dans ses moindres détails, vous passez par toutes les balises du parcours, dans l'ordre, le plus vite possible.</p>
+      <p>Le plus souvent en forêt, parfois en ville sur un format court. Le secret : bien lire la carte et choisir vite le meilleur itinéraire.</p>
+    </div>
+    <img class="photo-co" src="/img/lorick-balise.jpg" alt="Un jeune orienteur du club court vers une balise orange et blanche, la carte à la main" width="800" height="626" loading="lazy" style="object-position:center 40%">
   </div>
   <div class="rass">
-    <img class="photo-co" src="/img/lorick-balise.jpg" alt="Un jeune orienteur du club court vers une balise orange et blanche, la carte à la main" width="800" height="626" loading="lazy" style="object-position:center 40%">
     <div><b>Pas besoin d'être sportif</b>Beaucoup de débutants marchent. On avance à son rythme.</div>
     <div><b>Pas de matériel à acheter</b>De bonnes chaussures et une tenue de sport suffisent. La carte est fournie.</div>
     <div><b>Vous ne connaissez personne ?</b>Le club accueille les nouveaux et répond à vos questions.</div>
@@ -68,10 +70,10 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <span class="eti">Pour commencer</span>
   <h2 style="margin-top:6px">Choisissez votre première fois</h2>
   <div class="portes">
-    <div class="porte"><div class="pic"><img src="/img/coureur-ville.jpg" alt="Un coureur du club, souriant, sur un parcours en ville" loading="lazy" style="object-position:center 30%"></div><div class="txt"><span class="eti">Ville · parc · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, surtout en ville ou dans un parc. {{ club.vendredis.distance | capitalize }}, avec une initiation pour les débutants.</p><a href="{{ club.liens.vendredis }}">Les Vendredis de l'orientation →</a></div></div>
+    <div class="porte"><div class="pic"><img src="/img/coureur-ville.jpg" alt="Un coureur du club, souriant, sur un parcours en ville" loading="lazy" style="object-position:center 30%"></div><div class="txt"><span class="eti">Ville · parc · court</span><h3>Les Vendredis</h3><p>Le vendredi soir au printemps et en été, surtout en ville ou dans un parc. {{ club.vendredis.distance | capitalize }}, avec une initiation pour les débutants.</p><a href="{{ club.liens.vendredis }}">Vendredis CO →</a></div></div>
     <div class="porte"><div class="pic"><img src="/img/coureuse-foret.jpg" alt="Une coureuse du club en forêt, la carte à la main" loading="lazy" style="object-position:center 25%"></div><div class="txt"><span class="eti">Nature · forêt</span><h3>En vraie forêt</h3><p>Venez nous rencontrer sur une des courses du calendrier, le week-end. Toutes les dates sont sur O'Punch.</p><a href="/premiere-course/">Votre première course →</a></div></div>
     <div class="porte"><div class="pic"><img src="/img/groupe-arrivee.jpg" alt="Petits et grands du club réunis derrière la banderole d'arrivée" loading="lazy" style="object-position:center 60%"></div><div class="txt"><span class="eti">Jeunes · {{ club.ecole.ages }} ans</span><h3>L'école de CO</h3><p>Tu as entre 8 et 16 ans ? Des entraînements ont lieu {{ club.ecole.quand }}, souvent au {{ club.ecole.lieu }}. Les parents qui t'accompagnent peuvent aussi participer ! Contacte {{ club.ecole.contact.nom }} pour connaître les prochaines dates.</p><a href="mailto:{{ club.ecole.contact.email }}">Contacter {{ club.ecole.contact.nom }} →</a></div></div>
-    <div class="porte"><div class="pic"><img src="/img/alain.jpg" alt="Un membre du club court sur un chemin forestier en lisant sa carte" loading="lazy" style="object-position:center 0%"></div><div class="txt"><span class="eti">Accompagné</span><h3>Poser une question</h3><p>Rejoignez le groupe WhatsApp des débutants, ou écrivez-nous.</p>{% if club.liens.whatsapp %}<a href="{{ club.liens.whatsapp }}">Rejoindre le groupe →</a>{% else %}<a href="#contact">Nous écrire →</a> <span class="todo">lien WhatsApp à fournir</span>{% endif %}</div></div>
+    <div class="porte"><div class="pic"><img src="/img/alain.jpg" alt="Un membre du club court sur un chemin forestier en lisant sa carte" loading="lazy" style="object-position:center 0%"></div><div class="txt"><span class="eti">Accompagné</span><h3>Poser une question</h3><p>Rejoignez le groupe WhatsApp des débutants, ou écrivez-nous.</p>{% if club.liens.whatsapp %}<a href="{{ club.liens.whatsapp }}">Rejoindre le groupe →</a>{% else %}<span class="todo" style="margin-top:auto;margin-bottom:8px">lien WhatsApp à fournir</span><a href="#contact" style="margin-top:0">Nous écrire →</a>{% endif %}</div></div>
   </div>
 </div></section>
 
@@ -118,6 +120,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
       <li><b>Profitez</b> des avantages : courses organisées par le club gratuites, {{ club.avantages.stage }} offerts pour le stage du club, {{ club.avantages.multiJours }} par an pour les courses internationales de plusieurs jours.</li>
     </ol>
     <p>Compte du club : <b>{{ club.compte }}</b> (BIC {{ club.bic }})</p>
+    <p><b>Intéressé ?</b> Pour s'affilier, rien de plus simple : envoyez un e-mail à nos secrétaires. <a href="#contact">Leurs coordonnées →</a></p>
   </div>
   <div>
     <span class="eti">Déjà membre ?</span>

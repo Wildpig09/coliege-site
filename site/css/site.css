@@ -88,9 +88,9 @@ section{padding:72px 0}
 
 /* La CO */
 .co{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-.rass{display:grid;gap:12px}
+.rass{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
 .rass div{background:#fff;border-radius:var(--r);padding:14px 18px;border-left:5px solid var(--co-vert)}
-.photo-co{width:100%;height:280px;object-fit:cover;object-position:center 30%;border-radius:var(--r);display:block}
+.photo-co{width:100%;height:300px;object-fit:cover;object-position:center 30%;border-radius:var(--r);display:block}
 .haut-niveau{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center;margin-top:40px;background:var(--ardoise-fonce);color:#e9eae6;border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
 .haut-niveau h3{color:#fff;font-size:1.8rem;margin:6px 0 10px}.haut-niveau h3 span{color:var(--co-vert)}
 .haut-niveau .athletes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
@@ -167,7 +167,7 @@ details p{margin:10px 0 0}
 }
 @media(max-width:600px){
   section{padding:48px 0}
-  .raisons,.portes,.contacts{grid-template-columns:1fr}
+  .raisons,.portes,.contacts,.rass{grid-template-columns:1fr}
   .bande3d a{margin-left:0}
   .pas>li{padding:72px 18px 14px}
   .pas>li::before{left:18px;top:18px}
@@ -212,17 +212,17 @@ details p{margin:10px 0 0}
 .calendrier{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
 .calendrier li{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e4e6d8;border-left:5px solid var(--co-vert);border-radius:var(--r);padding:12px 14px}
 .calendrier li.club-herma{border-left-color:#1f6fc5}.calendrier li.club-olve{border-left-color:#E2600F}
-.calendrier time{display:flex;flex-direction:column;align-items:center;min-width:48px;line-height:1.1;text-transform:uppercase;font-size:.75rem;font-weight:600;color:var(--ardoise)}
+.calendrier time{display:flex;flex-direction:column;align-items:center;min-width:48px;line-height:1.1;text-transform:uppercase;font-size:.8rem;font-weight:600;color:var(--ardoise)}
 .calendrier time b{font:800 2rem/1 var(--t);color:var(--encre)}
 .calendrier li div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .calendrier img{height:28px;width:auto;max-width:110px;object-fit:contain;object-position:left center;margin-bottom:2px}
 .calendrier small{font-size:.78rem;color:var(--ardoise)}
-.calendrier .lieu{font-weight:600;color:var(--encre);line-height:1.25}.calendrier .lieu.vide{font-weight:400;font-style:italic;color:#8a8b8e}
+.calendrier .lieu{font-weight:600;color:var(--encre);line-height:1.25}.calendrier .lieu.vide{font-weight:400;font-style:italic;color:#5f6064}
 @media(max-width:600px){.calendrier{grid-template-columns:1fr 1fr;gap:8px}.calendrier li{padding:10px;gap:10px}.calendrier img{height:22px}}
 section.bientot{padding:30px 0 34px}.bientot h3{font-size:1.5rem;margin-bottom:0}
 .bientot .calendrier{grid-template-columns:repeat(3,1fr)}.bientot .calendrier li{border-left-color:var(--co-orange);background:var(--creme);border-color:transparent;border-left-color:var(--co-orange)}
 .bientot .calendrier a.lieu{color:var(--encre);text-decoration:none}.bientot .calendrier a.lieu:hover{text-decoration:underline}
-.bientot .calendrier time{font-size:.72rem}
+.bientot .calendrier time{font-size:.78rem}
 @media(max-width:960px){.bientot .calendrier{grid-template-columns:1fr}}
 .calendrier a.lieu{color:var(--encre)}.calendrier a.lieu::after{content:" →";color:var(--orange-texte)}
 /* Calendrier des Vendredis, vue par mois */
@@ -236,11 +236,11 @@ section.bientot{padding:30px 0 34px}.bientot h3{font-size:1.5rem;margin-bottom:0
 .mois ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .mois li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:8px;padding:8px 10px;border-left:4px solid var(--co-vert)}
 .mois li.club-herma{border-left-color:#1f6fc5}.mois li.club-olve{border-left-color:#E2600F}
-.mois time{display:flex;flex-direction:column;align-items:center;min-width:34px;font-size:.7rem;font-weight:600;text-transform:uppercase;line-height:1.1;color:var(--ardoise)}
+.mois time{display:flex;flex-direction:column;align-items:center;min-width:34px;font-size:.78rem;font-weight:600;text-transform:uppercase;line-height:1.1;color:var(--ardoise)}
 .mois time b{font:800 1.6rem/1 var(--t);color:var(--encre)}
 .mois li div{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.mois .lieu{font-weight:600;color:var(--encre);font-size:.95rem}.mois .lieu.vide{font-weight:400;font-style:italic;color:#8a8b8e}
+.mois .lieu{font-weight:600;color:var(--encre);font-size:.95rem}.mois .lieu.vide{font-weight:400;font-style:italic;color:#5f6064}
 .mois a.lieu::after{content:" →";color:var(--orange-texte)}
-.mois small{font-size:.75rem;color:var(--ardoise)}
-.mois.vide{opacity:.75}.mois.vide p{font-size:.88rem;font-style:italic;color:#8a8b8e;margin:0}
+.mois small{font-size:.8rem;color:var(--ardoise)}
+.mois.vide{opacity:.9}.mois.vide p{font-size:.88rem;font-style:italic;color:#5f6064;margin:0}
 @media(max-width:600px){.cal-mois{grid-template-columns:1fr 1fr;gap:10px}.mois{padding:10px 8px 8px}.mois li{padding:6px 8px;gap:8px}}
