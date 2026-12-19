@@ -6,7 +6,7 @@
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/barlow-condensed-600.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/barlow-condensed-700.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/barlow-condensed-800.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--co-vert:#BCCB3A;--co-orange:#F39200;--co-gris:#87878A;--ardoise:#4A4B4E;--ardoise-fonce:#3A3B3D;--encre:#232426;--vert-texte:#6B7A12;--orange-texte:#B35F00;--creme:#F5F6EC;
+:root{--co-vert:#BCCB3A;--co-orange:#F39200;--co-gris:#87878A;--ardoise:#4A4B4E;--ardoise-fonce:#3A3B3D;--encre:#232426;--vert-texte:#64720F;--orange-texte:#A85900;--creme:#F5F6EC;
   --cv:#2E9E4F;--cb:#1F6FC5;--cr:#D62B2B;--cn:#1B1B1B;--t:"Barlow Condensed","Arial Narrow",sans-serif;--x:"Barlow",system-ui,sans-serif;--r:10px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -35,7 +35,7 @@ img{max-width:100%}
 .entete{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #e1e3d3}
 .entete .w{display:flex;align-items:center;gap:18px;height:86px}
 .marque-club{display:flex;align-items:center;gap:12px;text-decoration:none}
-.marque-club img{height:66px;display:block}
+.marque-club img{height:66px;width:auto;flex-shrink:0;display:block}
 .marque-club span{font:600 .95rem/1.15 var(--x);color:var(--ardoise);border-left:2px solid var(--co-vert);padding-left:12px}
 .marque-club span b{display:block;font:800 1.35rem/1 var(--t);color:var(--encre);text-transform:uppercase}
 .entete nav{margin-left:auto;display:flex;gap:22px;align-items:center}
@@ -55,7 +55,7 @@ img{max-width:100%}
 /* Pied de page */
 .pied{background:var(--ardoise-fonce);color:#c9cac5;padding:40px 0 30px;font-size:.95rem;position:relative;overflow:hidden}
 .pied .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;position:relative}
-.pied h4{color:var(--co-vert);font-size:1.2rem;text-transform:uppercase;margin-bottom:8px}
+.pied h2{color:var(--co-vert);font-size:1.2rem;font-weight:700;text-transform:uppercase;margin-bottom:8px}
 .pied a{color:#fff}
 .pied .carte-logo{display:inline-block;background:#fff;border-radius:8px;padding:4px 8px}
 .pied .carte-logo img{height:40px;display:block}
@@ -219,7 +219,7 @@ details p{margin:10px 0 0}
 .calendrier small{font-size:.78rem;color:var(--ardoise)}
 .calendrier .lieu{font-weight:600;color:var(--encre);line-height:1.25}.calendrier .lieu.vide{font-weight:400;font-style:italic;color:#5f6064}
 @media(max-width:600px){.calendrier{grid-template-columns:1fr 1fr;gap:8px}.calendrier li{padding:10px;gap:10px}.calendrier img{height:22px}}
-section.bientot{padding:30px 0 34px}.bientot h3{font-size:1.5rem;margin-bottom:0}
+section.bientot{padding:30px 0 34px}.bientot h2{font-size:1.5rem;margin-bottom:0}
 .bientot .calendrier{grid-template-columns:repeat(3,1fr)}.bientot .calendrier li{border-left-color:var(--co-orange);background:var(--creme);border-color:transparent;border-left-color:var(--co-orange)}
 .bientot .calendrier a.lieu{color:var(--encre);text-decoration:none}.bientot .calendrier a.lieu:hover{text-decoration:underline}
 .bientot .calendrier time{font-size:.78rem}

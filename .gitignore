@@ -4,3 +4,6 @@ skills-lock.json
 .scratch/
 node_modules/
 _site/
+
+# Photos et visuels originaux fournis par François : jamais publiés tels quels
+ressources/
