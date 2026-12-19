@@ -57,13 +57,16 @@ img{max-width:100%}
 .hero{position:relative;min-height:min(calc(100svh - 150px),560px);display:flex;align-items:flex-end;background:url('../img/groupe-stage-800.jpg') center 40%/cover}
 @media(min-width:801px){.hero{background-image:url('../img/groupe-stage.jpg')}}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,36,38,.9),rgba(35,36,38,.55) 45%,rgba(35,36,38,0) 75%),linear-gradient(180deg,transparent 55%,rgba(35,36,38,.65))}
+@media(max-width:800px){.hero::before{background:linear-gradient(180deg,rgba(35,36,38,.2) 0%,rgba(35,36,38,.55) 30%,rgba(35,36,38,.88) 60%,rgba(35,36,38,.92))}.hero p{text-shadow:0 1px 3px rgba(0,0,0,.6)}}
 .hero .w{position:relative;padding-top:40px;padding-bottom:44px;width:100%}
 .hero h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,8vw,6.2rem);line-height:.9}
 .hero h1 span{color:var(--co-vert)}
 .hero p{color:#fff;font-size:1.3rem;max-width:520px;margin:14px 0 24px}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
-.bande3d{background:var(--encre);color:#fff}
-.bande3d .w{display:flex;gap:8px 20px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.bande3d{background:var(--encre);color:#fff;position:relative}
+.bande3d::before,.bande3d::after{content:"";position:absolute;left:0;right:0;height:2px;background:#E9E4CF}
+.bande3d::before{top:6px}.bande3d::after{bottom:6px}
+.bande3d .w{display:flex;gap:8px 20px;align-items:center;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
 .bande3d b{font:800 1.5rem var(--t);text-transform:uppercase}.bande3d b span{color:#E2600F}
 .bande3d a{margin-left:auto;color:var(--co-vert);font-weight:600}
 
