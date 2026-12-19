@@ -1,9 +1,9 @@
 {
-  "source": "Activités du CO Liège : courses relevées sur O'Punch (liste des activités du club) + activités internes (AG, stage...) ajoutées à la main. Une activité passée disparaît toute seule. 'date' sert au tri et à la disparition ; 'approx' remplace le jour affiché quand la date exacte n'est pas connue (ex. 'mi') ; 'lien' est facultatif.",
+  "source": "Activités du CO Liège : courses publiques relevées sur O'Punch (avec lien) + activités privées des membres (titre et date seulement, sans lien ni détails). Une course et son événement « Aide » (bénévoles) ne font qu'une seule ligne. 'fin' = dernier jour d'une activité sur plusieurs jours ; 'approx' remplace le jour quand la date exacte n'est pas connue. Une activité passée disparaît toute seule.",
   "evenements": [
     {
       "date": "2027-01-16",
-      "titre": "Assemblée générale du club",
+      "titre": "Championnat du club et assemblée générale",
       "type": "AG",
       "lien": ""
     },
@@ -14,9 +14,9 @@
       "lien": "https://www.opunch.org/event/3914"
     },
     {
-      "date": "2027-02-20",
-      "approx": "mi",
-      "titre": "Stage du club",
+      "date": "2027-02-13",
+      "fin": "2027-02-14",
+      "titre": "Week-end du club à Chevetogne",
       "type": "STA",
       "lien": ""
     },

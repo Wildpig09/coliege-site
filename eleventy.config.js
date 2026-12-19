@@ -10,7 +10,7 @@ export default function (eleventyConfig) {
   // Numéro de téléphone cliquable : "0497 65 67 10" -> "+32497656710"
   eleventyConfig.addFilter("tel", (n) => "+32" + String(n).replace(/\D/g, "").replace(/^0/, ""));
   // Dates : ne garder que ce qui est encore à venir le jour où le site est fabriqué.
-  eleventyConfig.addFilter("aVenir", (liste) => (liste || []).filter((e) => new Date(e.date + "T23:59:59") >= new Date()));
+  eleventyConfig.addFilter("aVenir", (liste) => (liste || []).filter((e) => new Date((e.fin || e.date) + "T23:59:59") >= new Date()));
   // Affichage d'une date en français : partie "jour" (ven.), "num" (16), "mois" (avr.) ou "complet" (vendredi 16 avril 2027).
   eleventyConfig.addFilter("dateFr", (iso, partie) => {
     const d = new Date(iso + "T12:00:00");

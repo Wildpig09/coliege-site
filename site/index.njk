@@ -22,7 +22,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
 <section class="blanc bientot"><div class="w">
   <h3>Prochainement au club</h3>
   <ol class="calendrier">
-    {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{% if not e.approx %}{{ e.date | dateFr("jour") }}{% else %}&nbsp;{% endif %}</span><b>{{ e.approx or (e.date | dateFr("num")) }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small>{% if e.lien %}<a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a>{% else %}<span class="lieu">{{ e.titre }}</span>{% endif %}</div></li>
+    {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{% if e.approx %}&nbsp;{% elif e.fin %}{{ e.date | dateFr("jour") }}-{{ e.fin | dateFr("jour") }}{% else %}{{ e.date | dateFr("jour") }}{% endif %}</span><b>{% if e.approx %}{{ e.approx }}{% elif e.fin %}{{ e.date | dateFr("num") }}-{{ e.fin | dateFr("num") }}{% else %}{{ e.date | dateFr("num") }}{% endif %}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small>{% if e.lien %}<a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a>{% else %}<span class="lieu">{{ e.titre }}</span>{% endif %}</div></li>
     {% endfor %}
   </ol>
   <p style="margin-top:12px"><a href="{{ club.liens.activitesClub }}">Toutes les activités du club sur O'Punch →</a></p>
