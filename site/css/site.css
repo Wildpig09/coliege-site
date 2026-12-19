@@ -118,19 +118,11 @@ section{padding:72px 0}
 @media(max-width:960px){.cartes{grid-template-columns:1fr}}
 
 /* Les circuits */
-.circ{background:var(--ardoise-fonce);color:#e9eae6;position:relative;overflow:hidden}
-.circ h2{color:#fff}.circ h2 span{color:var(--co-vert)}
-.circ .intro{max-width:720px;margin-top:12px}
-.circ .liste{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative}
-.circ .liste div{background:rgba(255,255,255,.06);border-radius:var(--r);padding:18px}
-.circ .liste b{color:#fff;font:800 1.4rem var(--t);text-transform:uppercase;display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.circ .liste em{display:block;font-style:normal;color:var(--co-vert);font-weight:600;margin-bottom:4px}
-.circ a{color:var(--co-vert);font-weight:600}
 
 /* Devenir membre */
 .membre{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .etapes{counter-reset:e;list-style:none;padding:0;margin:20px 0}
-.etapes li{counter-increment:e;position:relative;padding:0 0 18px 56px}
+.etapes li{counter-increment:e;position:relative;padding:0 0 18px 56px;min-height:60px}
 .etapes li::before{content:counter(e);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;border:3px solid var(--co-orange);display:grid;place-items:center;font:800 1.2rem var(--t);color:var(--encre)}
 details{background:#fff;border-radius:var(--r);margin-bottom:10px;padding:14px 18px}
 summary{font:700 1.25rem var(--t);color:var(--encre);cursor:pointer;text-transform:uppercase}
@@ -171,11 +163,11 @@ details p{margin:10px 0 0}
 
 @media(max-width:960px){
   .pq-haut,.co,.membre,.haut-niveau{grid-template-columns:1fr}.haut-niveau .athletes{grid-template-columns:1fr 1fr}
-  .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr 1fr}
+  .raisons,.portes,.contacts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
   section{padding:48px 0}
-  .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr}
+  .raisons,.portes,.contacts{grid-template-columns:1fr}
   .bande3d a{margin-left:0}
   .pas>li{padding:72px 18px 14px}
   .pas>li::before{left:18px;top:18px}
@@ -233,16 +225,22 @@ section.bientot{padding:30px 0 34px}.bientot h3{font-size:1.5rem;margin-bottom:0
 .bientot .calendrier time{font-size:.72rem}
 @media(max-width:960px){.bientot .calendrier{grid-template-columns:1fr}}
 .calendrier a.lieu{color:var(--encre)}.calendrier a.lieu::after{content:" →";color:var(--orange-texte)}
-/* Carte des Vendredis (dessin de la province, aucun service extérieur) */
-.carte-v{margin-top:34px}.carte-v h3{font-size:1.5rem;margin-bottom:10px}
-.carte-v svg{display:block;width:100%;max-width:720px;height:auto;background:#eef1f3;border-radius:var(--r)}
-.carte-v .prov{fill:var(--creme);stroke:#9a9b8f}
-.carte-v .ville circle{fill:#8a8b8e}.carte-v .ville text{fill:#6d6e71;font-family:var(--x)}
-.carte-v .pt circle{fill:var(--co-vert);stroke:#fff}.carte-v .pt.club-herma circle{fill:#1f6fc5}.carte-v .pt.club-olve circle{fill:#E2600F}
-.carte-v .pt text{fill:var(--encre);font-family:var(--x);paint-order:stroke;stroke:var(--creme);stroke-linejoin:round}
-.carte-v .pt .nom{font-weight:700}
-.carte-v a:hover text{text-decoration:underline}
-.legende-v{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
-.legende-v i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--co-vert);vertical-align:-2px;margin-right:6px}
-.legende-v .club-herma i{background:#1f6fc5}.legende-v .club-olve i{background:#E2600F}
-.note-v{font-size:.9rem;margin-top:6px;color:var(--ardoise)}
+/* Calendrier des Vendredis, vue par mois */
+.logos-v{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:.9rem}
+.logos-v li{display:flex;align-items:center;gap:8px;padding-left:10px;border-left:4px solid var(--co-vert)}
+.logos-v li.club-herma{border-left-color:#1f6fc5}.logos-v li.club-olve{border-left-color:#E2600F}
+.logos-v img{height:30px;width:auto}
+.cal-mois{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-top:20px}
+.mois{background:var(--creme);border-radius:var(--r);padding:14px 12px 10px}
+.mois h3{font-size:1.35rem;text-transform:uppercase;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--co-orange)}
+.mois ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.mois li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:8px;padding:8px 10px;border-left:4px solid var(--co-vert)}
+.mois li.club-herma{border-left-color:#1f6fc5}.mois li.club-olve{border-left-color:#E2600F}
+.mois time{display:flex;flex-direction:column;align-items:center;min-width:34px;font-size:.7rem;font-weight:600;text-transform:uppercase;line-height:1.1;color:var(--ardoise)}
+.mois time b{font:800 1.6rem/1 var(--t);color:var(--encre)}
+.mois li div{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.mois .lieu{font-weight:600;color:var(--encre);font-size:.95rem}.mois .lieu.vide{font-weight:400;font-style:italic;color:#8a8b8e}
+.mois a.lieu::after{content:" →";color:var(--orange-texte)}
+.mois small{font-size:.75rem;color:var(--ardoise)}
+.mois.vide{opacity:.75}.mois.vide p{font-size:.88rem;font-style:italic;color:#8a8b8e;margin:0}
+@media(max-width:600px){.cal-mois{grid-template-columns:1fr 1fr;gap:10px}.mois{padding:10px 8px 8px}.mois li{padding:6px 8px;gap:8px}}

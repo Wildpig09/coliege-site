@@ -20,29 +20,15 @@ description: "Le vendredi soir au printemps et en été, des courses d'orientati
   <span class="eti">Le calendrier</span>
   <h2 style="margin:6px 0 10px">La saison {{ vendredisCalendrier.saison }}</h2>
   <p style="max-width:760px">Les dates de la saison et le club qui organise chaque soirée.{% if prochaines | rejectattr("lieu") | length %} Les lieux encore à confirmer seront annoncés au fil de la saison.{% endif %} L'adresse exacte et l'horaire sont dans l'invitation de chaque course sur O'Punch.</p>
-  <ol class="calendrier">
-    {% for e in prochaines %}{% set c = vendredisCalendrier.clubs[e.club] %}<li class="club-{{ e.club }}"><time datetime="{{ e.date }}"><span>{{ e.date | dateFr("jour") }}</span><b>{{ e.date | dateFr("num") }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><img src="/img/{{ c.logo }}" alt="" loading="lazy"><small>{{ c.nom }}</small>{% if e.opunch %}<a class="lieu" href="{{ e.opunch }}">{{ e.lieu or "Infos et inscription" }}</a>{% else %}<span class="lieu{% if not e.lieu %} vide{% endif %}">{{ e.lieu or "Lieu à venir" }}</span>{% endif %}</div></li>
-    {% endfor %}
-  </ol>
-  <p style="margin-top:16px"><a href="{{ club.liens.vendredisSerie }}">Invitations et inscriptions sur O'Punch →</a></p>
-
-  {% set groupes = prochaines | groupby("lieu") %}
-  {% set pts = [] %}{% for nom, items in groupes %}{% if vendredisCalendrier.lieux[nom] %}{% set l = vendredisCalendrier.lieux[nom] %}{% set pts = (pts.push({ lat: l.lat, lon: l.lon, etiquette: l.etiquette, nom: nom }), pts) %}{% endif %}{% endfor %}
-  {% if pts.length %}{% set cadre = pts | carteCadre %}
-  <div class="carte-v">
-    <h3>Où ?</h3>
-    <svg viewBox="{{ cadre.vb }}" role="img" aria-label="Carte de la province de Liège avec les lieux des prochains Vendredis">
-      <path class="prov" d="{{ carteProvince.d }}" stroke-width="{{ cadre.t * 0.12 }}"/>
-      {% for v in cadre.villes %}<g class="ville"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ cadre.t * 0.2 }}"/><text x="{{ v.x }}" y="{{ v.y + cadre.t * 1.1 }}" font-size="{{ cadre.t * 0.8 }}" text-anchor="middle">{{ v.nom }}</text></g>
-      {% endfor %}
-      {% for nom, items in groupes %}{% set l = vendredisCalendrier.lieux[nom] %}{% if l %}{% set q = l | carteXY %}{% set e = items[0] %}{% set droite = l.etiquette != "gauche" %}
-      <a href="{{ e.opunch or '#calendrier' }}"><g class="pt club-{{ e.club }}"><title>{{ nom }} : {% for i in items %}{{ i.date | dateFr("complet") }}{% if not loop.last %}, {% endif %}{% endfor %} ({{ vendredisCalendrier.clubs[e.club].nom }})</title><circle cx="{{ q[0] }}" cy="{{ q[1] }}" r="{{ cadre.t * 0.48 }}" stroke-width="{{ cadre.t * 0.14 }}"/><text x="{{ q[0] + cadre.t * 0.85 if droite else q[0] - cadre.t * 0.85 }}" y="{{ q[1] + cadre.t * 0.35 }}" font-size="{{ cadre.t }}" text-anchor="{{ 'start' if droite else 'end' }}" stroke-width="{{ cadre.t * 0.3 }}"><tspan class="nom">{{ nom }}</tspan></text></g></a>
-      {% endif %}{% endfor %}
-    </svg>
-    <ul class="legende-v">{% for cle, c in vendredisCalendrier.clubs %}<li class="club-{{ cle }}"><i></i>{{ c.nom }}</li>{% endfor %}</ul>
-    {% if prochaines | rejectattr("lieu") | length %}<p class="note-v">Les soirées dont le lieu n'est pas encore connu apparaîtront sur la carte dès qu'il sera annoncé.</p>{% endif %}
+  <ul class="logos-v">{% for cle, c in vendredisCalendrier.clubs %}<li class="club-{{ cle }}"><img src="/img/{{ c.logo }}" alt="" loading="lazy">{{ c.nom }}</li>{% endfor %}</ul>
+  <div class="cal-mois">
+    {% for m in prochaines | parMois %}<section class="mois{% if not m.dates.length %} vide{% endif %}">
+      <h3>{{ m.nom }}</h3>
+      {% if m.dates.length %}<ol>{% for e in m.dates %}<li class="club-{{ e.club }}"><time datetime="{{ e.date }}"><b>{{ e.date | dateFr("num") }}</b>{{ e.date | dateFr("jour") }}</time><div>{% if e.opunch %}<a class="lieu" href="{{ e.opunch }}">{{ e.lieu or "Infos et inscription" }}</a>{% else %}<span class="lieu{% if not e.lieu %} vide{% endif %}">{{ e.lieu or "Lieu à venir" }}</span>{% endif %}<small>{{ vendredisCalendrier.clubs[e.club].nom }}</small></div></li>{% endfor %}</ol>
+      {% else %}<p>Pas de Vendredi ce mois-ci</p>{% endif %}
+    </section>{% endfor %}
   </div>
-  {% endif %}
+  <p style="margin-top:16px"><a href="{{ club.liens.vendredisSerie }}">Invitations et inscriptions sur O'Punch →</a></p>
 </div></section>
 {% endif %}
 

@@ -1,6 +1,6 @@
 {
   "saison": 2027,
-  "source": "Planning des Vendredis (tableur partagé). Ne publier que la date, le club et le lieu ; laisser le lieu vide s'il n'est pas encore connu. opunch = adresse de la page de la course sur O'Punch, dès qu'elle existe (la carte du calendrier devient alors un lien). lieux = position de chaque lieu sur la carte (latitude, longitude, côté de l'étiquette) ; un lieu absent de cette liste n'apparaît pas sur la carte.",
+  "source": "Planning des Vendredis (tableur partagé). Ne publier que la date, le club et le lieu ; laisser le lieu vide s'il n'est pas encore connu. opunch = adresse de la page de la course sur O'Punch, dès qu'elle existe (la date devient alors un lien).",
   "clubs": {
     "coliege": {
       "nom": "CO Liège",
@@ -112,37 +112,5 @@
       "lieu": "",
       "opunch": ""
     }
-  ],
-  "lieux": {
-    "Blanc-Gravier": {
-      "lat": 50.5838,
-      "lon": 5.5646,
-      "etiquette": "gauche"
-    },
-    "Chartreuse": {
-      "lat": 50.628,
-      "lon": 5.596,
-      "etiquette": "droite"
-    },
-    "Naimette": {
-      "lat": 50.647,
-      "lon": 5.557,
-      "etiquette": "gauche"
-    },
-    "Olne": {
-      "lat": 50.5895,
-      "lon": 5.745,
-      "etiquette": "droite"
-    },
-    "Gemmenich": {
-      "lat": 50.744,
-      "lon": 5.999,
-      "etiquette": "droite"
-    },
-    "Kettenis": {
-      "lat": 50.648,
-      "lon": 6.048,
-      "etiquette": "droite"
-    }
-  }
+  ]
 }

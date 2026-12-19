@@ -1,5 +1,4 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import fs from "node:fs";
 // Fabrique le site : les pages sont dans site/, le résultat dans _site/.
 export default function (eleventyConfig) {
   // Ajoute le préfixe d'adresse (ex. /coliege-site/ sur GitHub Pages) à tous les liens.
@@ -18,34 +17,20 @@ export default function (eleventyConfig) {
     const f = (o) => new Intl.DateTimeFormat("fr-BE", o).format(d);
     return { jour: f({ weekday: "short" }), num: f({ day: "numeric" }), mois: f({ month: "short" }), complet: f({ weekday: "long", day: "numeric", month: "long", year: "numeric" }) }[partie];
   });
-  // Carte des Vendredis : position (x, y) d'un lieu sur le dessin de la province, et cadrage autour des lieux connus.
-  const carte = JSON.parse(fs.readFileSync("site/_data/carteProvince.json", "utf8"));
-  const xy = (lat, lon) => [carte.marge + (lon - carte.lonMin) * carte.cos * carte.k, carte.marge + (carte.latMax - lat) * carte.k];
-  eleventyConfig.addFilter("carteXY", (lieu) => xy(lieu.lat, lieu.lon).map((v) => Math.round(v * 10) / 10));
-  eleventyConfig.addFilter("carteCadre", (lieux) => {
-    // lieux : [{ lat, lon, nom, etiquette }]. Cadre la carte autour des lieux ET de leurs étiquettes.
-    const pts = lieux.map((l) => ({ ...l, p: xy(l.lat, l.lon) }));
-    let t = 14, box;
-    for (let i = 0; i < 4; i++) {
-      const xs = [], ys = [];
-      for (const l of pts) {
-        const L = l.nom.length * 0.58 * t + 1.2 * t;
-        xs.push(l.p[0] - t, l.p[0] + t, l.etiquette === "gauche" ? l.p[0] - L : l.p[0] + L);
-        ys.push(l.p[1] - 1.6 * t, l.p[1] + 1.6 * t);
-      }
-      let x1 = Math.min(...xs) - t, x2 = Math.max(...xs) + t, y1 = Math.min(...ys) - 2 * t, y2 = Math.max(...ys) + 2 * t;
-      let w = Math.max(x2 - x1, 260), h = Math.max(y2 - y1, w * 0.55);
-      const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
-      box = [cx - w / 2, cy - h / 2, w, h];
-      t = w / 32;
+  // Regroupe des dates par mois, du premier au dernier mois (les mois sans date sont gardés, vides).
+  eleventyConfig.addFilter("parMois", (liste) => {
+    if (!liste || !liste.length) return [];
+    const cle = (iso) => iso.slice(0, 7);
+    const mois = [];
+    let [a, m] = liste[0].date.slice(0, 7).split("-").map(Number);
+    const fin = cle(liste[liste.length - 1].date);
+    while (true) {
+      const k = a + "-" + String(m).padStart(2, "0");
+      mois.push({ cle: k, nom: new Intl.DateTimeFormat("fr-BE", { month: "long" }).format(new Date(a, m - 1, 15)), dates: liste.filter((e) => cle(e.date) === k) });
+      if (k === fin) break;
+      m++; if (m > 12) { m = 1; a++; }
     }
-    const [bx, by, bw, bh] = box;
-    // Villes repères : seulement celles qui tombent dans le cadre et ne gênent pas un lieu.
-    const villes = carte.villes.map((v) => ({ nom: v.nom, p: xy(v.lat, v.lon) }))
-      .filter((v) => v.p[0] > bx + 2 * t && v.p[0] < bx + bw - 2 * t && v.p[1] > by + t && v.p[1] + 1.4 * t < by + bh)
-      .filter((v) => pts.every((l) => Math.hypot(l.p[0] - v.p[0], l.p[1] - v.p[1]) > 2.6 * t))
-      .map((v) => ({ nom: v.nom, x: Math.round(v.p[0] * 10) / 10, y: Math.round(v.p[1] * 10) / 10 }));
-    return { vb: box.map((v) => Math.round(v)).join(" "), t: Math.round(t * 10) / 10, villes };
+    return mois;
   });
   // Anti-spam : les e-mails et numéros ne sont jamais écrits en clair dans le code des pages.
   // Ils y sont codés, et c'est le navigateur du visiteur qui les remet en clair (js/contact.js).
