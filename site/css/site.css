@@ -85,7 +85,7 @@ section{padding:72px 0}
 .photo-co{width:100%;height:280px;object-fit:cover;object-position:center 30%;border-radius:var(--r);display:block}
 .haut-niveau{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center;margin-top:40px;background:var(--ardoise-fonce);color:#e9eae6;border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
 .haut-niveau h3{color:#fff;font-size:1.8rem;margin:6px 0 10px}.haut-niveau h3 span{color:var(--co-vert)}
-.haut-niveau .athletes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.haut-niveau .athletes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
 .haut-niveau figure{margin:0}
 .haut-niveau img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:8px;display:block}
 .haut-niveau figcaption{font-size:.85rem;margin-top:6px;text-align:center}
@@ -162,7 +162,7 @@ details p{margin:10px 0 0}
 @media(max-width:600px){.photo-page{float:none;width:100%;margin:6px 0 14px}}
 
 @media(max-width:960px){
-  .pq-haut,.co,.membre,.haut-niveau{grid-template-columns:1fr}
+  .pq-haut,.co,.membre,.haut-niveau{grid-template-columns:1fr}.haut-niveau .athletes{grid-template-columns:1fr 1fr}
   .raisons,.portes,.circ .liste,.contacts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
