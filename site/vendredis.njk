@@ -25,6 +25,24 @@ description: "Le vendredi soir au printemps et en été, des courses d'orientati
     {% endfor %}
   </ol>
   <p style="margin-top:16px"><a href="{{ club.liens.vendredisSerie }}">Invitations et inscriptions sur O'Punch →</a></p>
+
+  {% set groupes = prochaines | groupby("lieu") %}
+  {% set pts = [] %}{% for nom, items in groupes %}{% if vendredisCalendrier.lieux[nom] %}{% set l = vendredisCalendrier.lieux[nom] %}{% set pts = (pts.push({ lat: l.lat, lon: l.lon, etiquette: l.etiquette, nom: nom }), pts) %}{% endif %}{% endfor %}
+  {% if pts.length %}{% set cadre = pts | carteCadre %}
+  <div class="carte-v">
+    <h3>Où ?</h3>
+    <svg viewBox="{{ cadre.vb }}" role="img" aria-label="Carte de la province de Liège avec les lieux des prochains Vendredis">
+      <path class="prov" d="{{ carteProvince.d }}" stroke-width="{{ cadre.t * 0.12 }}"/>
+      {% for v in cadre.villes %}<g class="ville"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ cadre.t * 0.2 }}"/><text x="{{ v.x }}" y="{{ v.y + cadre.t * 1.1 }}" font-size="{{ cadre.t * 0.8 }}" text-anchor="middle">{{ v.nom }}</text></g>
+      {% endfor %}
+      {% for nom, items in groupes %}{% set l = vendredisCalendrier.lieux[nom] %}{% if l %}{% set q = l | carteXY %}{% set e = items[0] %}{% set droite = l.etiquette != "gauche" %}
+      <a href="{{ e.opunch or '#calendrier' }}"><g class="pt club-{{ e.club }}"><title>{{ nom }} : {% for i in items %}{{ i.date | dateFr("complet") }}{% if not loop.last %}, {% endif %}{% endfor %} ({{ vendredisCalendrier.clubs[e.club].nom }})</title><circle cx="{{ q[0] }}" cy="{{ q[1] }}" r="{{ cadre.t * 0.48 }}" stroke-width="{{ cadre.t * 0.14 }}"/><text x="{{ q[0] + cadre.t * 0.85 if droite else q[0] - cadre.t * 0.85 }}" y="{{ q[1] + cadre.t * 0.35 }}" font-size="{{ cadre.t }}" text-anchor="{{ 'start' if droite else 'end' }}" stroke-width="{{ cadre.t * 0.3 }}"><tspan class="nom">{{ nom }}</tspan></text></g></a>
+      {% endif %}{% endfor %}
+    </svg>
+    <ul class="legende-v">{% for cle, c in vendredisCalendrier.clubs %}<li class="club-{{ cle }}"><i></i>{{ c.nom }}</li>{% endfor %}</ul>
+    {% if prochaines | rejectattr("lieu") | length %}<p class="note-v">Les soirées dont le lieu n'est pas encore connu apparaîtront sur la carte dès qu'il sera annoncé.</p>{% endif %}
+  </div>
+  {% endif %}
 </div></section>
 {% endif %}
 

@@ -227,9 +227,22 @@ details p{margin:10px 0 0}
 .calendrier small{font-size:.78rem;color:var(--ardoise)}
 .calendrier .lieu{font-weight:600;color:var(--encre);line-height:1.25}.calendrier .lieu.vide{font-weight:400;font-style:italic;color:#8a8b8e}
 @media(max-width:600px){.calendrier{grid-template-columns:1fr 1fr;gap:8px}.calendrier li{padding:10px;gap:10px}.calendrier img{height:22px}}
-.bientot{margin-top:36px}.bientot h3{font-size:1.5rem;margin-bottom:0}
+section.bientot{padding:30px 0 34px}.bientot h3{font-size:1.5rem;margin-bottom:0}
 .bientot .calendrier{grid-template-columns:repeat(3,1fr)}.bientot .calendrier li{border-left-color:var(--co-orange);background:var(--creme);border-color:transparent;border-left-color:var(--co-orange)}
 .bientot .calendrier a.lieu{color:var(--encre);text-decoration:none}.bientot .calendrier a.lieu:hover{text-decoration:underline}
 .bientot .calendrier time{font-size:.72rem}
 @media(max-width:960px){.bientot .calendrier{grid-template-columns:1fr}}
 .calendrier a.lieu{color:var(--encre)}.calendrier a.lieu::after{content:" →";color:var(--orange-texte)}
+/* Carte des Vendredis (dessin de la province, aucun service extérieur) */
+.carte-v{margin-top:34px}.carte-v h3{font-size:1.5rem;margin-bottom:10px}
+.carte-v svg{display:block;width:100%;max-width:720px;height:auto;background:#eef1f3;border-radius:var(--r)}
+.carte-v .prov{fill:var(--creme);stroke:#9a9b8f}
+.carte-v .ville circle{fill:#8a8b8e}.carte-v .ville text{fill:#6d6e71;font-family:var(--x)}
+.carte-v .pt circle{fill:var(--co-vert);stroke:#fff}.carte-v .pt.club-herma circle{fill:#1f6fc5}.carte-v .pt.club-olve circle{fill:#E2600F}
+.carte-v .pt text{fill:var(--encre);font-family:var(--x);paint-order:stroke;stroke:var(--creme);stroke-linejoin:round}
+.carte-v .pt .nom{font-weight:700}
+.carte-v a:hover text{text-decoration:underline}
+.legende-v{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
+.legende-v i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--co-vert);vertical-align:-2px;margin-right:6px}
+.legende-v .club-herma i{background:#1f6fc5}.legende-v .club-olve i{background:#E2600F}
+.note-v{font-size:.9rem;margin-top:6px;color:var(--ardoise)}

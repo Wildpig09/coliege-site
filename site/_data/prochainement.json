@@ -1,13 +1,68 @@
 {
-  "source": "Activités du CO Liège relevées sur O'Punch (liste des activités du club). À rafraîchir de temps en temps ; une activité passée disparaît toute seule du site.",
+  "source": "Activités du CO Liège : courses relevées sur O'Punch (liste des activités du club) + activités internes (AG, stage...) ajoutées à la main. Une activité passée disparaît toute seule. 'date' sert au tri et à la disparition ; 'approx' remplace le jour affiché quand la date exacte n'est pas connue (ex. 'mi') ; 'lien' est facultatif.",
   "evenements": [
-    { "date": "2027-02-07", "titre": "Régionale de Stoumont", "type": "REG", "lien": "https://www.opunch.org/event/3914" },
-    { "date": "2027-03-14", "titre": "Championnat de Belgique moyenne distance – Bois des Manants", "type": "NAT", "lien": "https://www.opunch.org/event/3919" },
-    { "date": "2027-03-28", "titre": "O'fti – Sart-Tilman", "type": "REG", "lien": "https://www.opunch.org/event/4104" },
-    { "date": "2027-04-17", "titre": "Championnat de Belgique de VTT-orientation", "type": "NAT", "lien": "https://www.opunch.org/event/3821" },
-    { "date": "2027-08-29", "titre": "Championnat FRSO moyenne distance – Spa Source", "type": "REG", "lien": "https://www.opunch.org/event/4395" },
-    { "date": "2027-11-28", "titre": "Course régionale", "type": "REG", "lien": "https://www.opunch.org/event/4396" },
-    { "date": "2028-06-03", "titre": "3 Days of Belgium 2028 – Lagland", "type": "NAT", "lien": "https://www.opunch.org/event/4097" }
+    {
+      "date": "2027-01-16",
+      "titre": "Assemblée générale du club",
+      "type": "AG",
+      "lien": ""
+    },
+    {
+      "date": "2027-02-07",
+      "titre": "Régionale de Stoumont",
+      "type": "REG",
+      "lien": "https://www.opunch.org/event/3914"
+    },
+    {
+      "date": "2027-02-20",
+      "approx": "mi",
+      "titre": "Stage du club",
+      "type": "STA",
+      "lien": ""
+    },
+    {
+      "date": "2027-03-14",
+      "titre": "Championnat de Belgique moyenne distance – Bois des Manants",
+      "type": "NAT",
+      "lien": "https://www.opunch.org/event/3919"
+    },
+    {
+      "date": "2027-03-28",
+      "titre": "O'fti – Sart-Tilman",
+      "type": "REG",
+      "lien": "https://www.opunch.org/event/4104"
+    },
+    {
+      "date": "2027-04-17",
+      "titre": "Championnat de Belgique de VTT-orientation",
+      "type": "NAT",
+      "lien": "https://www.opunch.org/event/3821"
+    },
+    {
+      "date": "2027-08-29",
+      "titre": "Championnat FRSO moyenne distance – Spa Source",
+      "type": "REG",
+      "lien": "https://www.opunch.org/event/4395"
+    },
+    {
+      "date": "2027-11-28",
+      "titre": "Course régionale",
+      "type": "REG",
+      "lien": "https://www.opunch.org/event/4396"
+    },
+    {
+      "date": "2028-06-03",
+      "titre": "3 Days of Belgium 2028 – Lagland",
+      "type": "NAT",
+      "lien": "https://www.opunch.org/event/4097"
+    }
   ],
-  "types": { "REG": "Course régionale", "NAT": "Course nationale", "LOC": "Activité du club", "ENT": "Entraînement", "STA": "Stage" }
+  "types": {
+    "REG": "Course régionale",
+    "NAT": "Course nationale",
+    "AG": "Vie du club",
+    "STA": "Vie du club",
+    "ENT": "Entraînement",
+    "LOC": "Activité du club"
+  }
 }

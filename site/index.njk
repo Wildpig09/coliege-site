@@ -17,6 +17,18 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   {% if club.liens.troisDays %}<a href="{{ club.liens.troisDays }}">Le site de l'événement →</a>{% else %}<a href="/img/3days-save-the-date.jpg">Voir le « Save the date » →</a>{% endif %}
 </div></div>
 
+{% set bientot = prochainement.evenements | aVenir %}
+{% if bientot.length %}
+<section class="blanc bientot"><div class="w">
+  <h3>Prochainement au club</h3>
+  <ol class="calendrier">
+    {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{% if not e.approx %}{{ e.date | dateFr("jour") }}{% else %}&nbsp;{% endif %}</span><b>{{ e.approx or (e.date | dateFr("num")) }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small>{% if e.lien %}<a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a>{% else %}<span class="lieu">{{ e.titre }}</span>{% endif %}</div></li>
+    {% endfor %}
+  </ol>
+  <p style="margin-top:12px"><a href="{{ club.liens.activitesClub }}">Toutes les activités du club sur O'Punch →</a></p>
+</div></section>
+{% endif %}
+
 <section id="la-co"><div class="w co">
   <div>
     <span class="eti">La course d'orientation</span>
@@ -91,17 +103,6 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
     <div><h3>Une école pour les jeunes</h3>L'école de CO entraîne les {{ club.ecole.ages }} ans {{ club.ecole.quand }}, souvent au {{ club.ecole.lieu }}. Les exercices sont prévus pour les jeunes, mais les parents qui les accompagnent peuvent aussi participer. Pour connaître les prochaines dates : <a href="mailto:{{ club.ecole.contact.email }}">contactez {{ club.ecole.contact.nom }}</a>.</div>
     <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
   </div>
-  {% set bientot = prochainement.evenements | aVenir %}
-  {% if bientot.length %}
-  <div class="bientot">
-    <h3>Prochainement au club</h3>
-    <ol class="calendrier">
-      {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{{ e.date | dateFr("jour") }}</span><b>{{ e.date | dateFr("num") }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small><a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a></div></li>
-      {% endfor %}
-    </ol>
-    <p style="margin-top:12px"><a href="{{ club.liens.activitesClub }}">Toutes les activités du club sur O'Punch →</a></p>
-  </div>
-  {% endif %}
   <div class="haut-niveau"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg>
     <div style="position:relative">
       <span class="eti" style="color:var(--co-vert)">Du loisir au haut niveau</span>
