@@ -14,6 +14,20 @@ description: "Le vendredi soir au printemps et en été, des courses d'orientati
   </div>
 </div></div>
 
+{% set prochaines = vendredisCalendrier.dates | aVenir %}
+{% if prochaines.length %}
+<section class="blanc" id="calendrier"><div class="w">
+  <span class="eti">Le calendrier</span>
+  <h2 style="margin:6px 0 10px">La saison {{ vendredisCalendrier.saison }}</h2>
+  <p style="max-width:760px">Les dates de la saison et le club qui organise chaque soirée.{% if prochaines | rejectattr("lieu") | length %} Les lieux encore à confirmer seront annoncés au fil de la saison.{% endif %} L'adresse exacte et l'horaire sont dans l'invitation de chaque course sur O'Punch.</p>
+  <ol class="calendrier">
+    {% for e in prochaines %}{% set c = vendredisCalendrier.clubs[e.club] %}<li class="club-{{ e.club }}"><time datetime="{{ e.date }}"><span>{{ e.date | dateFr("jour") }}</span><b>{{ e.date | dateFr("num") }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><img src="/img/{{ c.logo }}" alt="" loading="lazy"><small>{{ c.nom }}</small><span class="lieu{% if not e.lieu %} vide{% endif %}">{{ e.lieu or "Lieu à venir" }}</span></div></li>
+    {% endfor %}
+  </ol>
+  <p style="margin-top:16px"><a href="{{ club.liens.vendredisSerie }}">Invitations et inscriptions sur O'Punch →</a></p>
+</div></section>
+{% endif %}
+
 <section><div class="w">
   <div class="infos-v">
     <div><span class="eti">Le concept</span><h3>Court et accessible à tous</h3><p>{{ club.vendredis.distance | capitalize }} sur des cartes de ville ou mixtes, avec des parties boisées. Coureurs, marcheurs, débutants ou confirmés : les premiers bouclent leur parcours en une trentaine de minutes, les marcheurs en une heure environ.</p></div>
@@ -30,9 +44,9 @@ description: "Le vendredi soir au printemps et en été, des courses d'orientati
   <h2 style="margin:6px 0 10px">Une carte de ville,<br>au mur près</h2>
   <p style="max-width:760px">Les cartes de sprint sont très détaillées : chaque bâtiment, chaque mur, chaque escalier y figure. Voici trois cartes de la région, telles qu'imprimées. Cliquez sur une carte pour la voir en grand.</p>
   <div class="cartes">
-    <figure><a href="/img/cartes/sprint-andrimont.png"><img src="/img/cartes/sprint-andrimont.png" alt="Extrait de la carte de sprint d'Andrimont : rues, maisons et jardins, ruelles entre les immeubles, avec les balises 11 à 16 du parcours" width="1000" height="700" loading="lazy"></a><figcaption><b>Andrimont</b> · avec le parcours</figcaption></figure>
-    <figure><a href="/img/cartes/sprint-seraing.png"><img src="/img/cartes/sprint-seraing.png" alt="Extrait de la carte de sprint de Seraing : bâtiments, piste d'athlétisme et places" width="1000" height="700" loading="lazy"></a><figcaption><b>Seraing</b></figcaption></figure>
-    <figure><a href="/img/cartes/sprint-sarttilman.png"><img src="/img/cartes/sprint-sarttilman.png" alt="Extrait de la carte de sprint du Sart-Tilman : bâtiments de l'université, rond-point, parkings et bois" width="1000" height="700" loading="lazy"></a><figcaption><b>Sart-Tilman</b></figcaption></figure>
+    <figure><a href="/img/cartes/sprint-andrimont.webp"><img src="/img/cartes/sprint-andrimont.webp" alt="Extrait de la carte de sprint d'Andrimont : rues, maisons et jardins, ruelles entre les immeubles, avec les balises 11 à 16 du parcours" width="1000" height="700" loading="lazy"></a><figcaption><b>Andrimont</b> · avec le parcours</figcaption></figure>
+    <figure><a href="/img/cartes/sprint-seraing.webp"><img src="/img/cartes/sprint-seraing.webp" alt="Extrait de la carte de sprint de Seraing : bâtiments, piste d'athlétisme et places" width="1000" height="700" loading="lazy"></a><figcaption><b>Seraing</b></figcaption></figure>
+    <figure><a href="/img/cartes/sprint-sarttilman.webp"><img src="/img/cartes/sprint-sarttilman.webp" alt="Extrait de la carte de sprint du Sart-Tilman : bâtiments de l'université, rond-point, parkings et bois" width="1000" height="700" loading="lazy"></a><figcaption><b>Sart-Tilman</b></figcaption></figure>
   </div>
   <p style="margin-top:18px;font-size:.95rem">Pour aller plus loin : <a href="https://www.opunch.org/file/9708">les symboles des cartes de sprint</a> et <a href="https://www.opunch.org/file/9709">les règles du sprint</a> (PDF).</p>
 </div></section>

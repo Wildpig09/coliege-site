@@ -1,0 +1,30 @@
+---
+layout: base.njk
+permalink: /mentions-legales/
+title: "Mentions légales et vie privée – CO Liège"
+description: "Qui publie ce site, comment il traite vos données (aucun cookie, aucun pistage) et comment demander le retrait d'une photo."
+---
+<div class="entete-page"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#4a4b4e" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg><div class="w" style="position:relative">
+  <h1>Mentions légales<br><span>et vie privée</span></h1>
+</div></div>
+
+<section><div class="w texte-legal">
+  <h2>Qui publie ce site ?</h2>
+  <p>Ce site est publié par le <b>{{ club.nom }} asbl</b>, club de course d'orientation membre de la FRSO.<br>
+  Numéro d'entreprise : {{ club.bce }}<br>
+  Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}<br>
+  Contact : <a href="mailto:{{ club.email }}">{{ club.email }}</a></p>
+  <p>Le site est hébergé par {{ club.hebergeur }}.</p>
+
+  <h2>Vos données</h2>
+  <p><b>Ce site ne dépose aucun cookie et n'utilise aucun outil de pistage ni de publicité.</b> Les polices de caractères sont hébergées sur le site lui-même : votre visite n'est transmise à aucun service tiers. Comme tout hébergeur, le nôtre peut conserver brièvement des données techniques de connexion (comme l'adresse IP) pour assurer la sécurité du service.</p>
+  <p>Si vous nous écrivez ou nous appelez, vos coordonnées servent uniquement à vous répondre. Les données des membres servent uniquement à la vie du club et à l'affiliation à la fédération (FRSO). Elles ne sont jamais vendues ni cédées à des fins commerciales.</p>
+  <p>Vous pouvez à tout moment demander à consulter, corriger ou effacer les données qui vous concernent en écrivant à <a href="mailto:{{ club.email }}">{{ club.email }}</a>. Si vous estimez que vos droits ne sont pas respectés, vous pouvez vous adresser à l'<a href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</a>.</p>
+
+  <h2>Les photos</h2>
+  <p>Les photos du site ont été prises lors d'activités du club. <b>Vous apparaissez sur une photo et souhaitez qu'elle soit retirée ?</b> Écrivez-nous à <a href="mailto:{{ club.email }}">{{ club.email }}</a> : nous la retirerons rapidement.</p>
+  <p>Les textes, photos et extraits de cartes de ce site ne peuvent pas être réutilisés sans autorisation. Photo du poste aux Vendredis : Christophe Amerijckx.</p>
+
+  <h2>Les liens vers d'autres sites</h2>
+  <p>Ce site renvoie vers O'Punch, Facebook, Instagram et le site de la FRSO. Ces sites ont leurs propres règles en matière de données personnelles.</p>
+</div></section>

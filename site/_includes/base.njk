@@ -14,9 +14,8 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:locale" content="fr_BE">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={{ build.version }}">
 </head>
 <body>
@@ -29,12 +28,11 @@
   <a class="marque-club" href="/"><img src="/img/logo-coliege.jpg" alt="Logo du CO Liège" width="132" height="66"><span><b>{{ club.nom }}</b>{{ club.sousTitre }}</span></a>
   <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
   <nav id="menu" aria-label="Menu principal">
-    <a href="/#la-co">La CO</a>
     <a href="/premiere-course/">Première course</a>
     <a href="/vendredis/">Vendredis</a>
     <a href="/#pourquoi">Le club</a>
-    <a href="/#contact">Contact</a>
     <a class="d3" href="{{ club.liens.troisDays or "/img/3days-save-the-date.jpg" }}">3 Days 2028</a>
+    <a href="/#contact">Contact</a>
     <a class="btn btn-v" href="/#devenir-membre">Devenir membre</a>
   </nav>
 </div></header>
@@ -44,12 +42,13 @@
 </main>
 
 <footer class="pied"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#46474a" stroke-width="1.5" aria-hidden="true"><use href="#crb"/></svg><div class="w">
-  <div><span class="carte-logo"><img src="/img/logo-coliege.jpg" alt="CO Liège" width="80" height="40"></span><p style="margin-top:12px">{{ club.nom }} asbl · club de course d'orientation, membre de la FRSO.<br>Numéro d'entreprise {{ club.bce }}</p></div>
+  <div><span class="carte-logo"><img src="/img/logo-coliege.jpg" alt="CO Liège" width="80" height="40"></span><p style="margin-top:12px">{{ club.nom }} asbl · club de course d'orientation, membre de la FRSO.<br>Numéro d'entreprise {{ club.bce }}</p><p class="legal"><a href="/mentions-legales/">Mentions légales et vie privée</a></p></div>
   <div><h4>Le site</h4><a href="/premiere-course/">Votre première course pas à pas</a><br><a href="/vendredis/">Les Vendredis de l'orientation</a><br><a href="/#devenir-membre">Devenir membre</a><br><a href="{{ club.liens.troisDays or "/img/3days-save-the-date.jpg" }}">{{ club.troisDays.nom }} {{ club.troisDays.annee }}</a></div>
   <div><h4>Ailleurs</h4><a href="{{ club.liens.opunch }}">O'Punch (calendrier et inscriptions)</a><br><a href="{{ club.liens.facebook }}">Facebook du club</a> · <a href="{{ club.liens.instagram }}">Instagram</a><br><a href="{{ club.liens.vendredisFacebook }}">Facebook des Vendredis</a><br><a href="{{ club.liens.frso }}">FRSO</a></div>
   <div><h4>Contact</h4><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<br><small>Siège : {% if club.siege %}{{ club.siege }}{% else %}<span class="todo">[adresse de l'asbl à fournir]</span>{% endif %}</small></div>
 </div></footer>
 <script src="/js/menu.js?v={{ build.version }}"></script>
 <script src="/js/loupe.js?v={{ build.version }}"></script>
+<script src="/js/contact.js?v={{ build.version }}"></script>
 </body>
 </html>

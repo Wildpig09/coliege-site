@@ -1,0 +1,27 @@
+{
+  "saison": 2027,
+  "source": "Planning des Vendredis (tableur partagé). Ne publier que la date, le club et le lieu ; laisser le lieu vide s'il n'est pas encore connu.",
+  "clubs": {
+    "coliege": { "nom": "CO Liège", "logo": "logo-coliege.jpg" },
+    "herma": { "nom": "Hermathenae", "logo": "partenaire-hermathenae.png" },
+    "olve": { "nom": "OLVE", "logo": "partenaire-olve.png" }
+  },
+  "dates": [
+    { "date": "2027-04-16", "club": "coliege", "lieu": "Blanc-Gravier" },
+    { "date": "2027-04-23", "club": "olve", "lieu": "Gemmenich" },
+    { "date": "2027-04-30", "club": "coliege", "lieu": "" },
+    { "date": "2027-05-05", "club": "herma", "lieu": "" },
+    { "date": "2027-05-14", "club": "coliege", "lieu": "Chartreuse" },
+    { "date": "2027-05-21", "club": "herma", "lieu": "" },
+    { "date": "2027-05-28", "club": "coliege", "lieu": "Neuville" },
+    { "date": "2027-06-04", "club": "herma", "lieu": "" },
+    { "date": "2027-06-11", "club": "herma", "lieu": "" },
+    { "date": "2027-06-18", "club": "coliege", "lieu": "Olne" },
+    { "date": "2027-06-25", "club": "coliege", "lieu": "" },
+    { "date": "2027-08-27", "club": "olve", "lieu": "Kettenis" },
+    { "date": "2027-09-03", "club": "herma", "lieu": "" },
+    { "date": "2027-09-10", "club": "herma", "lieu": "" },
+    { "date": "2027-09-17", "club": "coliege", "lieu": "Naimette" },
+    { "date": "2027-09-24", "club": "herma", "lieu": "" }
+  ]
+}

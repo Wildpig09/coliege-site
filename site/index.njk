@@ -37,9 +37,9 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
   <h2 style="margin:6px 0 10px">Une carte très précise,<br>qui montre tout le terrain</h2>
   <p style="max-width:760px">Voici trois extraits de cartes de forêt du CO Liège, tels qu'imprimés le jour de la course. Les cercles violets sont les balises à trouver, dans l'ordre des numéros. Cliquez sur une carte pour la voir en grand.</p>
   <div class="cartes">
-    <figure><a href="/img/cartes/stockem.png"><img src="/img/cartes/stockem.png" alt="Extrait de la carte de course d'orientation du bois de Stockem, avec les balises 13 et 14" width="1000" height="700" loading="lazy"></a><figcaption><b>Bois de Stockem</b> · 1:7 500</figcaption></figure>
-    <figure><a href="/img/cartes/gileppe.png"><img src="/img/cartes/gileppe.png" alt="Extrait de la carte de course d'orientation de la Gileppe, avec un relief très détaillé" width="1000" height="700" loading="lazy"></a><figcaption><b>La Gileppe</b> · 1:10 000</figcaption></figure>
-    <figure><a href="/img/cartes/plainevaux.png"><img src="/img/cartes/plainevaux.png" alt="Extrait de la carte de course d'orientation du bois de Plainevaux, entre forêt, ruisseaux et maisons" width="1000" height="700" loading="lazy"></a><figcaption><b>Bois de Plainevaux</b> · 1:7 500</figcaption></figure>
+    <figure><a href="/img/cartes/stockem.webp"><img src="/img/cartes/stockem.webp" alt="Extrait de la carte de course d'orientation du bois de Stockem, avec les balises 13 et 14" width="1000" height="700" loading="lazy"></a><figcaption><b>Bois de Stockem</b> · 1:7 500</figcaption></figure>
+    <figure><a href="/img/cartes/gileppe.webp"><img src="/img/cartes/gileppe.webp" alt="Extrait de la carte de course d'orientation de la Gileppe, avec un relief très détaillé" width="1000" height="700" loading="lazy"></a><figcaption><b>La Gileppe</b> · 1:10 000</figcaption></figure>
+    <figure><a href="/img/cartes/plainevaux.webp"><img src="/img/cartes/plainevaux.webp" alt="Extrait de la carte de course d'orientation du bois de Plainevaux, entre forêt, ruisseaux et maisons" width="1000" height="700" loading="lazy"></a><figcaption><b>Bois de Plainevaux</b> · 1:7 500</figcaption></figure>
   </div>
   <ul class="legende">
     <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #bbb"></i><b>Blanc</b> : forêt où l'on court facilement</li>
@@ -91,6 +91,17 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
     <div><h3>Une école pour les jeunes</h3>L'école de CO entraîne les {{ club.ecole.ages }} ans {{ club.ecole.quand }}, souvent au {{ club.ecole.lieu }}. Les exercices sont prévus pour les jeunes, mais les parents qui les accompagnent peuvent aussi participer. Pour connaître les prochaines dates : <a href="mailto:{{ club.ecole.contact.email }}">contactez {{ club.ecole.contact.nom }}</a>.</div>
     <div><h3>Le championnat du club</h3>Un rendez-vous annuel entre membres, suivi de l'assemblée générale.</div>
   </div>
+  {% set bientot = prochainement.evenements | aVenir %}
+  {% if bientot.length %}
+  <div class="bientot">
+    <h3>Prochainement au club</h3>
+    <ol class="calendrier">
+      {% for e in bientot | batch(3) | first %}<li><time datetime="{{ e.date }}"><span>{{ e.date | dateFr("jour") }}</span><b>{{ e.date | dateFr("num") }}</b><span>{{ e.date | dateFr("mois") }}</span></time><div><small>{{ prochainement.types[e.type] or "Activité du club" }}</small><a class="lieu" href="{{ e.lien }}">{{ e.titre }}</a></div></li>
+      {% endfor %}
+    </ol>
+    <p style="margin-top:12px"><a href="{{ club.liens.activitesClub }}">Toutes les activités du club sur O'Punch →</a></p>
+  </div>
+  {% endif %}
   <div class="haut-niveau"><svg class="courbes" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#47484b" stroke-width="2" aria-hidden="true"><use href="#crb"/></svg>
     <div style="position:relative">
       <span class="eti" style="color:var(--co-vert)">Du loisir au haut niveau</span>
@@ -130,6 +141,7 @@ description: "La course d'orientation à Liège : un sport nature pour tous les 
 <section class="blanc" id="contact"><div class="w">
   <span class="eti">Contact</span>
   <h2 style="margin-top:6px">Une question ? Écrivez-nous</h2>
+  {% for p in club.contacts %}{% if p.role == "Secrétaires" %}<p class="astuce adhesion"><b>Envie de devenir membre ? Vous avez bien raison !</b> Il suffit d'envoyer un e-mail à nos secrétaires, <a href="mailto:{{ p.email }}">{{ p.email }}</a>, ou de les appeler si vous avez une question : {% for t in p.tel %}<a href="tel:{{ t | tel }}" class="tel">{{ t }}</a>{% if not loop.last %} ou {% endif %}{% endfor %}.</p>{% endif %}{% endfor %}
   <div class="contacts">
     <div class="club"><b>Le club</b><a href="mailto:{{ club.email }}">{{ club.email }}</a>{% if club.emailACreer %} <span class="todo">adresse à créer</span>{% endif %}<p><small>Écoles, groupes, entreprises : un besoin spécifique ? Contactez-nous.</small></p>
       <div class="reseaux"><a href="{{ club.liens.facebook }}">Facebook</a><a href="{{ club.liens.instagram }}">Instagram</a></div></div>
