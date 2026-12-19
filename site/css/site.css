@@ -232,3 +232,4 @@ details p{margin:10px 0 0}
 .bientot .calendrier a.lieu{color:var(--encre);text-decoration:none}.bientot .calendrier a.lieu:hover{text-decoration:underline}
 .bientot .calendrier time{font-size:.72rem}
 @media(max-width:960px){.bientot .calendrier{grid-template-columns:1fr}}
+.calendrier a.lieu{color:var(--encre)}.calendrier a.lieu::after{content:" →";color:var(--orange-texte)}
